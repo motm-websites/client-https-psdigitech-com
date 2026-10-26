@@ -140,101 +140,271 @@
     .skip-link:focus { top: 0; }
 
     /* ── HEADER / NAV (scoped to #nav) ── */
+    /* Keeps anchored sections clear of the fixed navbar */
+    html { scroll-padding-top: 88px; }
     #nav {
+      --nav-h: 72px;
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 1000;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s, box-shadow 0.3s;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-body);
+      transition: box-shadow 0.25s var(--ease-out);
     }
-    #nav.scrolled {
-      border-color: var(--border);
-      box-shadow: 0 2px 16px rgba(17,17,17,0.07);
-    }
+    #nav.scrolled { box-shadow: 0 1px 12px rgba(23,32,51,0.06); }
     #nav .nav-inner {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      max-width: 1200px;
+      gap: 1.5rem;
+      height: var(--nav-h);
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 0 clamp(1.25rem, 4vw, 3rem);
+      padding: 0 clamp(1.25rem, 3vw, 2.5rem);
     }
     #nav .nav-logo {
       display: flex;
       align-items: center;
       height: 40px;
       flex-shrink: 0;
+      border-radius: 4px;
     }
     #nav .nav-logo img {
       height: 40px;
       width: auto;
+      max-width: 180px;
       object-fit: contain;
       display: block;
     }
-    #nav .nav-links {
+    #nav .nav-menu {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      flex: 1;
+      min-width: 0;
+      gap: 1.25rem;
     }
-    #nav .nav-links a {
+    #nav .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 0.125rem;
+      margin: 0 auto;
+    }
+    #nav .nav-item { position: relative; }
+    #nav .nav-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 0.7rem;
       font-size: 0.875rem;
       font-weight: 500;
-      color: var(--text-secondary);
-      padding: 0.4rem 0.75rem;
-      border-radius: var(--radius);
-      transition: color 0.18s, background 0.18s;
+      color: var(--brand-accent-2);
+      white-space: nowrap;
+      border-radius: 4px;
+      transition: color 0.18s;
     }
-    #nav .nav-links a:hover,
-    #nav .nav-links a.active { color: var(--text-primary); background: var(--canvas); }
-    #nav .nav-cta { margin-left: 1rem; }
+    #nav .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0.7rem;
+      right: 0.7rem;
+      bottom: 4px;
+      height: 2px;
+      background: var(--brand-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease-out);
+    }
+    #nav .nav-link:hover,
+    #nav .nav-link.is-active { color: var(--brand-accent); }
+    #nav .nav-link.is-active::after { transform: scaleX(1); }
 
-    #nav .hamburger {
+    /* Services: link + submenu toggle */
+    #nav .nav-split { display: flex; align-items: center; }
+    #nav .nav-split .nav-link { padding-right: 0.15rem; }
+    #nav .nav-split .nav-link::after { right: 0.15rem; }
+    #nav .nav-dd-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 40px;
+      color: var(--brand-accent-2);
+      border-radius: 4px;
+      transition: color 0.18s;
+    }
+    #nav .nav-dd-toggle:hover { color: var(--brand-accent); }
+    #nav .nav-dd-toggle svg { width: 12px; height: 12px; transition: transform 0.2s var(--ease-out); }
+    #nav .has-dropdown.open .nav-dd-toggle svg { transform: rotate(180deg); }
+    #nav .nav-dropdown {
+      position: absolute;
+      top: 100%;
+      left: -0.5rem;
+      width: 360px;
+      padding-top: calc((var(--nav-h) - 40px) / 2 + 1px);
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.18s, transform 0.18s var(--ease-out), visibility 0s linear 0.18s;
+    }
+    #nav .has-dropdown.open .nav-dropdown {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition-delay: 0s;
+    }
+    #nav .nav-dropdown-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--brand-accent);
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 16px 32px -12px rgba(23,32,51,0.14);
+      padding: 0.5rem;
+    }
+    #nav .nav-dropdown a {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius);
+      font-size: 0.86rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--brand-accent-2);
+      transition: background 0.15s, color 0.15s;
+    }
+    #nav .nav-dropdown a:hover { background: var(--canvas); color: var(--brand-accent); }
+    #nav .nav-dd-num {
+      flex-shrink: 0;
+      min-width: 1.25rem;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--brand-accent);
+    }
+    #nav .nav-dd-all {
+      margin-top: 0.35rem;
+      padding-top: 0.35rem;
+      border-top: 1px solid var(--border);
+    }
+    #nav .nav-dd-all a {
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+    }
+
+    #nav .nav-cta {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 1.25rem;
+      background: var(--brand-accent);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: var(--radius);
+      transition: background 0.18s;
+    }
+    #nav .nav-cta:hover { background: #c8000f; }
+
+    #nav .nav-toggle {
       display: none;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 5px;
-      padding: 6px;
+      width: 44px;
+      height: 44px;
+      margin-left: auto;
+      flex-shrink: 0;
       border-radius: var(--radius);
     }
-    #nav .hamburger span {
+    #nav .nav-toggle span {
       display: block;
       width: 22px;
       height: 2px;
-      background: var(--text-primary);
+      background: var(--brand-accent-2);
       border-radius: 2px;
-      transition: transform 0.3s, opacity 0.3s;
+      transition: transform 0.25s var(--ease-out), opacity 0.2s;
     }
-    #nav .mobile-menu {
-      display: none;
-      flex-direction: column;
-      gap: 0.25rem;
-      background: var(--brand-bg);
-      padding: 1rem clamp(1.25rem, 4vw, 3rem);
-      border-top: 1px solid var(--border);
-    }
-    #nav .mobile-menu a {
-      font-size: 0.9375rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 0.6rem 0;
-      border-bottom: 1px solid var(--border);
-      display: block;
-    }
-    #nav .mobile-menu a:last-child { border-bottom: none; }
-    #nav .mobile-menu a:hover { color: var(--brand-accent); }
-    #nav.mobile-open .mobile-menu { display: flex; }
-    #nav.mobile-open .hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    #nav.mobile-open .hamburger span:nth-child(2) { opacity: 0; }
-    #nav.mobile-open .hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    #nav .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #nav .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    #nav .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    @media (max-width: 860px) {
-      #nav .nav-links, #nav .nav-cta { display: none; }
-      #nav .hamburger { display: flex; }
+    #nav a:focus-visible,
+    #nav button:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+
+    /* Desktop mouse: open Services on hover */
+    @media (hover: hover) and (min-width: 1181px) {
+      #nav .has-dropdown:hover .nav-dropdown {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition-delay: 0s;
+      }
+      #nav .has-dropdown:hover .nav-dd-toggle svg { transform: rotate(180deg); }
+    }
+
+    /* Tablet + mobile: hamburger menu */
+    @media (max-width: 1180px) {
+      #nav .nav-toggle { display: flex; }
+      #nav .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: calc(100vh - var(--nav-h));
+        max-height: calc(100dvh - var(--nav-h));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0.25rem clamp(1.25rem, 3vw, 2.5rem) 1.5rem;
+        background: #ffffff;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 16px 32px -16px rgba(23,32,51,0.18);
+      }
+      #nav.menu-open .nav-menu { display: flex; }
+      #nav .nav-list { flex-direction: column; align-items: stretch; gap: 0; margin: 0; }
+      #nav .nav-list > li { border-bottom: 1px solid var(--border); }
+      #nav .nav-link { height: auto; min-height: 52px; padding: 0; font-size: 1rem; }
+      #nav .nav-link::after { display: none; }
+      #nav .nav-split { justify-content: space-between; }
+      #nav .nav-split .nav-link { flex: 1; padding-right: 0; }
+      #nav .nav-dd-toggle { width: 48px; height: 48px; margin-right: -12px; }
+      #nav .nav-dd-toggle svg { width: 14px; height: 14px; }
+      #nav .nav-dropdown {
+        display: none;
+        position: static;
+        width: auto;
+        padding: 0 0 0.75rem;
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      #nav .has-dropdown.open .nav-dropdown { display: block; }
+      #nav .nav-dropdown-panel {
+        border: 0;
+        border-left: 2px solid var(--brand-accent);
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0 0 0 0.75rem;
+      }
+      #nav .nav-dropdown a { padding: 0.6rem 0.5rem; font-size: 0.9rem; }
+      #nav .nav-cta { width: 100%; min-height: 48px; margin-top: 1.25rem; font-size: 0.9375rem; }
     }
 
     /* ── MARQUEE ── */
@@ -750,351 +920,151 @@
 <style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
 </head>
 <body>
-<nav id="nav">
-  <style>
-    #nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      background: var(--brand-bg, #ffffff);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-    }
-    #nav.scrolled {
-      border-color: rgba(23, 32, 51, 0.1);
-      box-shadow: 0 2px 24px rgba(23, 32, 51, 0.08);
-    }
-    #nav-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      height: 72px;
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-    }
-    #nav-logo-wrap {
-      display: flex;
-      align-items: center;
-      height: 40px;
-      flex-shrink: 0;
-      text-decoration: none;
-    }
-    #nav-logo-wrap img {
-      height: 40px;
-      width: auto;
-      max-width: 180px;
-      object-fit: contain;
-      display: block;
-    }
-    #nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.125rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      flex: 1;
-      flex-wrap: nowrap;
-      overflow: hidden;
-    }
-    #nav-links li {
-      flex-shrink: 0;
-    }
-    #nav-links a {
-      display: block;
-      padding: 0.4rem 0.65rem;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      border-radius: 4px;
-      transition: color 0.2s ease, background 0.2s ease;
-      white-space: nowrap;
-    }
-    #nav-links a:hover {
-      color: var(--brand-accent, #ef0b1a);
-      background: rgba(239, 11, 26, 0.06);
-    }
-    #nav-links a.nav-active {
-      color: var(--brand-accent, #ef0b1a);
-    }
-    #nav-cta {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.55rem 1.25rem;
-      background: var(--brand-accent, #ef0b1a);
-      color: #ffffff;
-      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-radius: 4px;
-      transition: background 0.2s ease, transform 0.15s ease;
-      white-space: nowrap;
-    }
-    #nav-cta:hover {
-      background: var(--brand-accent-2, #172033);
-      transform: translateY(-1px);
-    }
-    #nav-hamburger {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
-      width: 44px;
-      height: 44px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      flex-shrink: 0;
-      margin-left: auto;
-    }
-    #nav-hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--brand-fg, #111111);
-      border-radius: 2px;
-      transition: transform 0.3s ease, opacity 0.3s ease;
-      transform-origin: center;
-    }
-    #nav-hamburger[aria-expanded="true"] span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-    #nav-hamburger[aria-expanded="true"] span:nth-child(2) {
-      opacity: 0;
-    }
-    #nav-hamburger[aria-expanded="true"] span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-    #nav-mobile-menu {
-      display: none;
-      position: absolute;
-      top: 72px;
-      left: 0;
-      right: 0;
-      background: var(--brand-bg, #ffffff);
-      border-top: 1px solid rgba(23, 32, 51, 0.08);
-      box-shadow: 0 8px 32px rgba(23, 32, 51, 0.12);
-      padding: 1rem 2rem 1.5rem;
-      list-style: none;
-      margin: 0;
-      flex-direction: column;
-      gap: 0;
-    }
-    #nav-mobile-menu.open {
-      display: flex;
-    }
-    #nav-mobile-menu li {
-      border-bottom: 1px solid rgba(23, 32, 51, 0.06);
-    }
-    #nav-mobile-menu li:last-child {
-      border-bottom: none;
-      margin-top: 0.75rem;
-      padding-top: 0.75rem;
-    }
-    #nav-mobile-menu a {
-      display: block;
-      padding: 0.75rem 0;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--brand-fg, #111111);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    #nav-mobile-menu a:hover {
-      color: var(--brand-accent, #ef0b1a);
-    }
-    #nav-mobile-menu .nav-mobile-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 0.75rem 1.25rem;
-      background: var(--brand-accent, #ef0b1a);
-      color: #ffffff;
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-radius: 4px;
-    }
-    @media (max-width: 1100px) {
-      #nav-links {
-        display: none;
-      }
-      #nav-cta {
-        display: none;
-      }
-      #nav-hamburger {
-        display: flex;
-      }
-    }
-    @media (max-width: 480px) {
-      #nav-inner {
-        padding: 0 1.25rem;
-      }
-    }
-    #nav a:focus-visible,
-    #nav button:focus-visible {
-      outline: 2px solid var(--brand-accent, #ef0b1a);
-      outline-offset: 2px;
-    }
-  </style>
+<a href="#main" class="skip-link">Skip to main content</a>
 
-  <div id="nav-inner">
-    <a id="nav-logo-wrap" href="/" aria-label="PS DigiTech — Home">
-      <img
-        src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/https-psdigitech-com.png"
-        alt="PS DigiTech"
-        width="180"
-        height="40"
-      >
+<nav id="nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="PS Digitech — back to top">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/https-psdigitech-com.png" alt="PS Digitech logo" width="180" height="40">
     </a>
 
-    <ul id="nav-links" role="list">
-      <li><a href="#problem-statement">The Challenge</a></li>
-      <li><a href="#integrated-approach">Our Approach</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#digital-project-controls">Digital Controls</a></li>
-      <li><a href="#differentiators">Why PSD</a></li>
-      <li><a href="#target-audiences">Who We Serve</a></li>
-      <li><a href="#lenders-engineering">Lender's Engineering</a></li>
-    </ul>
+    <div class="nav-menu" id="nav-menu">
+      <ul class="nav-list" role="list">
+        <li class="nav-item"><a class="nav-link is-active" href="#hero" aria-current="location">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#differentiators">About PSD</a></li>
+        <li class="nav-item has-dropdown">
+          <div class="nav-split">
+            <a class="nav-link" href="#services" data-also="lenders-engineering">Services</a>
+            <button type="button" class="nav-dd-toggle" aria-expanded="false" aria-controls="nav-services-menu" aria-label="Show service list">
+              <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="nav-dropdown" id="nav-services-menu">
+            <ul class="nav-dropdown-panel" role="list" aria-label="Services">
+              <li><a href="#services" data-service="1"><span class="nav-dd-num" aria-hidden="true">01</span>Owner’s Engineering &amp; Project Management Consultancy</a></li>
+              <li><a href="#services" data-service="2"><span class="nav-dd-num" aria-hidden="true">02</span>Project Transformation</a></li>
+              <li><a href="#services" data-service="3"><span class="nav-dd-num" aria-hidden="true">03</span>Feasibility, DPR &amp; Financial Assessment</a></li>
+              <li><a href="#services" data-service="4"><span class="nav-dd-num" aria-hidden="true">04</span>Concept, Basic &amp; Detailed Engineering</a></li>
+              <li><a href="#services" data-service="5"><span class="nav-dd-num" aria-hidden="true">05</span>Engineering, Procurement &amp; Vendor Coordination</a></li>
+              <li><a href="#services" data-service="6"><span class="nav-dd-num" aria-hidden="true">06</span>Construction Management &amp; Project Monitoring</a></li>
+              <li><a href="#lenders-engineering"><span class="nav-dd-num" aria-hidden="true">07</span>Lender’s Independent Engineering</a></li>
+              <li><a href="#services" data-service="8"><span class="nav-dd-num" aria-hidden="true">08</span>Testing, Commissioning &amp; Operational Readiness</a></li>
+              <li class="nav-dd-all"><a href="#services">View all services <span aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#target-audiences">Sectors</a></li>
+        <li class="nav-item"><a class="nav-link" href="#digital-project-controls">Digital PMO</a></li>
+        <li class="nav-item"><a class="nav-link" href="#integrated-approach">Our Approach</a></li>
+        <li class="nav-item"><a class="nav-link" href="#problem-statement">Insights</a></li>
+        <li class="nav-item"><a class="nav-link" href="#enquiry-form">Contact</a></li>
+      </ul>
+      <a href="#enquiry-form" class="nav-cta">Discuss Your Project</a>
+    </div>
 
-    <a id="nav-cta" href="#enquiry-form">Enquire</a>
-
-    <button
-      id="nav-hamburger"
-      aria-label="Toggle navigation menu"
-      aria-expanded="false"
-      aria-controls="nav-mobile-menu"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
+      <span></span><span></span><span></span>
     </button>
   </div>
-
-  <ul id="nav-mobile-menu" role="list" aria-label="Mobile navigation">
-    <li><a href="#problem-statement">The Challenge</a></li>
-    <li><a href="#integrated-approach">Our Approach</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#digital-project-controls">Digital Controls</a></li>
-    <li><a href="#differentiators">Why PSD</a></li>
-    <li><a href="#target-audiences">Who We Serve</a></li>
-    <li><a href="#lenders-engineering">Lender's Engineering</a></li>
-    <li><a href="#enquiry-form" class="nav-mobile-cta">Enquire</a></li>
-  </ul>
 
   <script>
     (function () {
       try {
-        var navEl = document.getElementById('nav');
-        var hamburger = document.getElementById('nav-hamburger');
-        var mobileMenu = document.getElementById('nav-mobile-menu');
+        var nav = document.getElementById('nav');
+        var menu = document.getElementById('nav-menu');
+        var toggle = nav.querySelector('.nav-toggle');
+        var dd = nav.querySelector('.has-dropdown');
+        var ddBtn = dd.querySelector('.nav-dd-toggle');
+        var mobileMq = window.matchMedia('(max-width: 1180px)');
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-        // Scroll state
-        function onScroll() {
-          if (window.scrollY > 12) {
-            navEl.classList.add('scrolled');
-          } else {
-            navEl.classList.remove('scrolled');
-          }
-        }
+        // Border/shadow once the page scrolls
+        function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
 
-        // Hamburger toggle
-        if (hamburger && mobileMenu) {
-          hamburger.addEventListener('click', function () {
-            var isOpen = mobileMenu.classList.contains('open');
-            mobileMenu.classList.toggle('open', !isOpen);
-            hamburger.setAttribute('aria-expanded', String(!isOpen));
-          });
-
-          // Close on link click
-          var mobileLinks = mobileMenu.querySelectorAll('a');
-          mobileLinks.forEach(function (link) {
-            link.addEventListener('click', function () {
-              mobileMenu.classList.remove('open');
-              hamburger.setAttribute('aria-expanded', 'false');
-            });
-          });
+        function setDropdown(open) {
+          dd.classList.toggle('open', open);
+          ddBtn.setAttribute('aria-expanded', String(open));
+          ddBtn.setAttribute('aria-label', open ? 'Hide service list' : 'Show service list');
+        }
+        function setMenu(open) {
+          nav.classList.toggle('menu-open', open);
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+          if (!open) setDropdown(false);
         }
 
-        // Smooth scroll for anchor links
-        var allNavLinks = document.querySelectorAll('#nav-links a, #nav-mobile-menu a, #nav-cta');
-        allNavLinks.forEach(function (link) {
-          var href = link.getAttribute('href');
-          if (href && href.startsWith('#')) {
-            link.addEventListener('click', function (e) {
-              var target = document.querySelector(href);
-              if (target) {
-                e.preventDefault();
-                var navHeight = navEl ? navEl.offsetHeight : 72;
-                var top = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
-                window.scrollTo({ top: top, behavior: 'smooth' });
-              }
-            });
-          }
+        toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('menu-open')); });
+        ddBtn.addEventListener('click', function () { setDropdown(!dd.classList.contains('open')); });
+
+        // Desktop: close the Services menu when the pointer or focus leaves it
+        dd.addEventListener('mouseleave', function () { if (!mobileMq.matches) setDropdown(false); });
+        dd.addEventListener('focusout', function (e) {
+          if (!mobileMq.matches && !dd.contains(e.relatedTarget)) setDropdown(false);
         });
 
-        // Active link on scroll (IntersectionObserver)
-        var sections = document.querySelectorAll('section[id], div[id]');
-        var desktopLinks = document.querySelectorAll('#nav-links a');
-        if ('IntersectionObserver' in window && desktopLinks.length > 0) {
-          var activeId = null;
-          var observer = new IntersectionObserver(function (entries) {
+        // Click/tap outside closes everything
+        document.addEventListener('click', function (e) {
+          if (nav.contains(e.target)) return;
+          setDropdown(false);
+          if (nav.classList.contains('menu-open')) setMenu(false);
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape') return;
+          if (dd.classList.contains('open')) { setDropdown(false); ddBtn.focus(); }
+          else if (nav.classList.contains('menu-open')) { setMenu(false); toggle.focus(); }
+        });
+
+        function onBreakpoint() { if (!mobileMq.matches) setMenu(false); }
+        if (mobileMq.addEventListener) mobileMq.addEventListener('change', onBreakpoint);
+        else if (mobileMq.addListener) mobileMq.addListener(onBreakpoint);
+
+        // Links: close menus; service items scroll to their card in #services.
+        // Other links use normal anchor scrolling (offset by html scroll-padding-top).
+        nav.querySelectorAll('a[href^="#"]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            var n = parseInt(link.getAttribute('data-service'), 10);
+            var card = n ? document.querySelectorAll('#services .service-card')[n - 1] : null;
+            setDropdown(false);
+            if (nav.classList.contains('menu-open')) setMenu(false);
+            if (card) {
+              e.preventDefault();
+              card.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+              if (!card.hasAttribute('tabindex')) card.setAttribute('tabindex', '-1');
+              card.focus({ preventScroll: true });
+            }
+          });
+        });
+
+        // Active state for the section in view
+        var topLinks = nav.querySelectorAll('.nav-list .nav-link');
+        var linkFor = {};
+        topLinks.forEach(function (a) {
+          var ids = [a.getAttribute('href').slice(1)].concat((a.getAttribute('data-also') || '').split(' '));
+          ids.forEach(function (id) { if (id) linkFor[id] = a; });
+        });
+        function setActive(active) {
+          topLinks.forEach(function (a) {
+            var on = a === active;
+            a.classList.toggle('is-active', on);
+            if (on) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
+          });
+        }
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                activeId = entry.target.id;
-                desktopLinks.forEach(function (a) {
-                  var match = a.getAttribute('href') === '#' + activeId;
-                  a.classList.toggle('nav-active', match);
-                });
-              }
+              if (entry.isIntersecting) setActive(linkFor[entry.target.id] || null);
             });
-          }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
-          sections.forEach(function (s) { observer.observe(s); });
+          }, { rootMargin: '-45% 0px -54% 0px', threshold: 0 });
+          document.querySelectorAll('main section[id]').forEach(function (s) { io.observe(s); });
         }
       } catch (e) {}
     })();
   </script>
 </nav>
-<a href="#main" class="skip-link">Skip to main content</a>
-
-  <!-- SHARED HEADER (injected automatically — do not duplicate) -->
-  <nav id="nav" aria-label="Main navigation">
-    <div class="nav-inner">
-      <a href="/" class="nav-logo" aria-label="PS Digitech — home">
-        <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/https-psdigitech-com.png" alt="PS Digitech logo">
-      </a>
-      <ul class="nav-links" role="list">
-        <li><a href="/" class="active" aria-current="page">Home</a></li>
-      </ul>
-      <a href="#enquiry-form" class="btn btn--primary nav-cta" style="font-size:0.85rem;padding:0.6rem 1.25rem;">Discuss Your Project</a>
-      <button class="hamburger" aria-label="Open navigation menu" aria-expanded="false" id="hamburger">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <div class="mobile-menu" role="region" aria-label="Mobile navigation" id="mobile-menu">
-      <a href="/" aria-current="page">Home</a>
-      <a href="#enquiry-form">Discuss Your Project</a>
-    </div>
-  </nav>
 
   <!-- MARQUEE -->
   <div class="marquee-section" aria-hidden="true">
@@ -1581,33 +1551,6 @@
   <!-- SHARED FOOTER INJECTED AUTOMATICALLY -->
 
   <script>
-    /* ── NAV: SCROLL STATE + HAMBURGER ── */
-    try {
-      const navEl = document.getElementById('nav');
-      const hamburger = document.getElementById('hamburger');
-      const mobileMenu = document.getElementById('mobile-menu');
-
-      if (navEl) {
-        window.addEventListener('scroll', () => {
-          if (window.scrollY > 40) navEl.classList.add('scrolled');
-          else navEl.classList.remove('scrolled');
-        }, { passive: true });
-      }
-
-      if (hamburger && navEl && mobileMenu) {
-        hamburger.addEventListener('click', () => {
-          const open = navEl.classList.toggle('mobile-open');
-          hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-        mobileMenu.querySelectorAll('a').forEach(a => {
-          a.addEventListener('click', () => {
-            navEl.classList.remove('mobile-open');
-            hamburger.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
-    } catch(e) {}
-
     /* ── REVEAL ON SCROLL ── */
     try {
       const reveals = document.querySelectorAll('.reveal');
