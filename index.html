@@ -925,7 +925,7 @@
 <nav id="nav" aria-label="Main navigation">
   <div class="nav-inner">
     <a href="#hero" class="nav-logo" aria-label="PS Digitech — back to top">
-      <img src="psd-logo-transparent.png" alt="PS Digitech logo" width="180" height="40">
+      <img src="assets/psd-logo-transparent.png" alt="PS Digitech logo" width="180" height="40">
     </a>
 
     <div class="nav-menu" id="nav-menu">
@@ -1104,7 +1104,7 @@
     <!-- ── HERO ── -->
     <section class="page-hero" id="hero" aria-labelledby="hero-heading">
       <div class="page-hero-bg" aria-hidden="true">
-        <img src="assets/hero-industrial-project.jpg" alt="" loading="eager" fetchpriority="high">
+        <img src="assets/hero-industrial-project.webp" alt="" loading="eager" fetchpriority="high">
       </div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content">
@@ -1140,7 +1140,7 @@
             </blockquote>
           </div>
           <div class="problem-img reveal reveal-delay-2">
-            <img src="assets/fragmented-data-challenge.jpg" alt="Project team surrounded by disconnected reports and charts in a dimly lit war room" loading="lazy">
+            <img src="assets/fragmented-data-challenge.webp" alt="Construction drawings spread across a table inside a building under construction" loading="lazy">
           </div>
         </div>
       </div>
@@ -1151,7 +1151,7 @@
       <div class="container">
         <div class="split-band">
           <div class="split-image-col reveal">
-            <img src="assets/integrated-framework-approach.jpg" alt="Engineers reviewing integrated project dashboards in a modern control room" loading="lazy">
+            <img src="assets/integrated-framework-approach.webp" alt="Engineers in hard hats and high-visibility jackets reviewing project drawings together on site" loading="lazy">
           </div>
           <div class="split-content-col">
             <span class="kicker reveal">About PSD™</span>
@@ -1235,7 +1235,7 @@
           <p class="lead reveal reveal-delay-2">Are your project teams working with different progress reports, disconnected schedules or outdated cost information? When data is fragmented, management can struggle to identify the real cause of delays, understand emerging risks and decide where intervention is needed.</p>
         </div>
         <div class="digital-hero-img reveal">
-          <img src="assets/digital-project-control-tower.jpg" alt="Digital project control tower dashboard showing schedule, procurement and risk panels" loading="lazy">
+          <img src="assets/digital-project-control-tower.webp" alt="Industrial control room with central monitoring consoles and wall-mounted control panels" loading="lazy">
         </div>
         <p class="lead reveal" style="color:rgba(255,255,255,0.7);margin-bottom:2.5rem;max-width:70ch;">A Digital Project Management Office (Digital PMO) brings project information, reporting routines, responsibilities and performance controls into a connected management framework. PSD™'s Digital Project Control Tower concept strengthens project visibility through structured dashboards, exception reporting, critical-path monitoring, procurement tracking, risk registers and project controls.</p>
         <div class="features-grid">
@@ -1444,7 +1444,7 @@
             </div>
           </div>
           <div class="split-image-col reveal reveal-delay-1" style="border-radius:12px;overflow:hidden;min-height:420px;">
-            <img src="assets/lenders-independent-engineering.jpg" alt="Senior professionals reviewing engineering drawings inside a construction site office" loading="lazy">
+            <img src="assets/lenders-independent-engineering.webp" alt="Construction crew placing concrete over steel reinforcement on a project site" loading="lazy">
           </div>
         </div>
         <div class="lenders-grid">
@@ -1530,7 +1530,7 @@
     <!-- ── CLOSING CTA ── -->
     <section class="closing-cta-section section" id="closing-cta" aria-labelledby="cta-heading">
       <div class="closing-cta-bg" aria-hidden="true">
-        <img src="assets/accountable-project-delivery.jpg" alt="" loading="lazy">
+        <img src="assets/accountable-project-delivery.webp" alt="" loading="lazy">
       </div>
       <div class="closing-cta-scrim" aria-hidden="true"></div>
       <div class="container">
@@ -1681,31 +1681,39 @@
   </style><footer id="footer">
   <style>
     #footer {
-      background: var(--brand-accent-2, #172033);
-      color: rgba(255, 255, 255, 0.75);
+      background: var(--canvas, #f7f7f8);
+      color: var(--text-secondary, #4a4f5a);
       font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      padding: 4rem 2rem 2rem;
+      border-top: 3px solid var(--brand-accent, #ef0b1a);
+      padding: clamp(3rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem) 0;
     }
     #footer-inner {
-      max-width: 1440px;
+      max-width: 1200px;
       margin: 0 auto;
     }
+    /* Desktop: brand | contact | navigation */
     #footer-top {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem 4rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) minmax(0, 1.3fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "logo    contact nav"
+        "tagline contact nav";
+      column-gap: clamp(2rem, 5vw, 4.5rem);
+      row-gap: 1.25rem;
+      padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
     }
-    #footer-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
+    /* Lets the logo, tagline and contact block sit in their own grid cells */
+    #footer-brand { display: contents; }
+    #footer-top > div:last-child { grid-area: nav; }
+
     #footer-logo-wrap {
-      display: flex;
+      grid-area: logo;
+      justify-self: start;
+      display: inline-flex;
       align-items: center;
       height: 36px;
+      border-radius: 4px;
     }
     #footer-logo-wrap img {
       height: 36px;
@@ -1715,128 +1723,153 @@
       display: block;
     }
     #footer-tagline {
-      font-size: 0.88rem;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.55);
-      max-width: 32ch;
+      grid-area: tagline;
       margin: 0;
+      max-width: 36ch;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--text-secondary, #4a4f5a);
     }
-    #footer-contact {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    #footer-contact-label {
+
+    #footer-contact-label,
+    #footer-nav-label {
+      position: relative;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.75rem;
       font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--brand-accent, #ef0b1a);
-      margin: 0 0 0.5rem;
+      color: var(--brand-accent-2, #172033);
+    }
+    #footer-contact-label::after,
+    #footer-nav-label::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 24px;
+      height: 2px;
+      background: var(--brand-accent, #ef0b1a);
+    }
+
+    #footer-contact {
+      grid-area: contact;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
     #footer-contact a {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.75);
+      gap: 0.6rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--brand-accent-2, #172033);
       text-decoration: none;
+      overflow-wrap: anywhere;
       transition: color 0.2s ease;
     }
-    #footer-contact a:hover {
-      color: #ffffff;
+    #footer-contact a svg {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      color: var(--brand-accent, #ef0b1a);
     }
+    #footer-contact a:hover { color: var(--brand-accent, #ef0b1a); }
+
     #footer-nav {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
-    }
-    #footer-nav-label {
-      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--brand-accent, #ef0b1a);
-      margin: 0 0 0.5rem;
     }
     #footer-nav ul {
       list-style: none;
       margin: 0;
       padding: 0;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.35rem 1.5rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 2rem;
     }
     #footer-nav a {
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9375rem;
+      color: var(--brand-accent-2, #172033);
       text-decoration: none;
       transition: color 0.2s ease;
-      white-space: nowrap;
     }
-    #footer-nav a:hover {
-      color: #ffffff;
-    }
+    #footer-nav a:hover { color: var(--brand-accent, #ef0b1a); }
+
     #footer-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 1rem;
-      padding-top: 2rem;
+      gap: 1rem 1.5rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border, #e2e4e8);
     }
     #footer-copy {
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.35);
       margin: 0;
+      max-width: none;
+      font-size: 0.8125rem;
+      color: var(--text-secondary, #4a4f5a);
     }
     #footer-copy span {
-      color: var(--brand-accent, #ef0b1a);
+      font-weight: 600;
+      color: #c8000f;
     }
     #footer-enquire {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.55rem 1.5rem;
+      min-height: 44px;
+      padding: 0 1.5rem;
       background: var(--brand-accent, #ef0b1a);
       color: #ffffff;
       font-family: var(--font-body, 'Inter', system-ui, sans-serif);
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
       text-decoration: none;
-      border-radius: 4px;
-      transition: background 0.2s ease, transform 0.15s ease;
+      border-radius: var(--radius, 6px);
+      transition: background 0.2s ease;
     }
-    #footer-enquire:hover {
-      background: rgba(239, 11, 26, 0.8);
-      transform: translateY(-1px);
-    }
+    #footer-enquire:hover { background: #c8000f; }
     #footer a:focus-visible {
       outline: 2px solid var(--brand-accent, #ef0b1a);
-      outline-offset: 2px;
+      outline-offset: 3px;
       border-radius: 2px;
     }
-    @media (max-width: 800px) {
+
+    /* Tablet: brand + contact stacked left, navigation right */
+    @media (max-width: 960px) {
       #footer-top {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr;
+        grid-template-areas:
+          "logo    nav"
+          "tagline nav"
+          "contact nav";
       }
-      #footer-nav ul {
-        grid-template-columns: 1fr;
-      }
+      #footer-contact { margin-top: 1rem; }
     }
-    @media (max-width: 480px) {
-      #footer {
-        padding: 3rem 1.25rem 1.5rem;
+
+    /* Mobile: single column */
+    @media (max-width: 600px) {
+      #footer-top {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas: "logo" "tagline" "contact" "nav";
+        row-gap: 1.25rem;
       }
+      #footer-contact { margin-top: 0.75rem; }
+      #footer-top > div:last-child { margin-top: 1.25rem; }
+      #footer-nav ul { gap: 0.85rem 1.25rem; }
       #footer-bottom {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+        text-align: center;
       }
+      #footer-enquire { width: 100%; }
     }
   </style>
 
@@ -1846,7 +1879,7 @@
       <div id="footer-brand">
         <a id="footer-logo-wrap" href="/" aria-label="PS DigiTech — Home">
           <img
-            src="psd-logo-transparent.png"
+            src="assets/psd-logo-transparent.png"
             alt="PS DigiTech"
             width="160"
             height="36"
