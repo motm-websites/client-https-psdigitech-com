@@ -1691,21 +1691,25 @@
       max-width: 1200px;
       margin: 0 auto;
     }
-    /* Desktop: brand | contact | navigation */
+    /* Desktop: brand (left) | navigation (center) | contact (right) */
     #footer-top {
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) minmax(0, 1.3fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
       grid-template-rows: auto 1fr;
       grid-template-areas:
-        "logo    contact nav"
-        "tagline contact nav";
+        "logo    nav contact"
+        "tagline nav contact";
       column-gap: clamp(2rem, 5vw, 4.5rem);
       row-gap: 1.25rem;
       padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
     }
     /* Lets the logo, tagline and contact block sit in their own grid cells */
     #footer-brand { display: contents; }
-    #footer-top > div:last-child { grid-area: nav; }
+    #footer-top > div:last-child {
+      grid-area: nav;
+      display: flex;
+      justify-content: center;
+    }
 
     #footer-logo-wrap {
       grid-area: logo;
@@ -1753,12 +1757,23 @@
       height: 2px;
       background: var(--brand-accent, #ef0b1a);
     }
+    /* Accent underline follows each column's alignment */
+    #footer-nav-label::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    #footer-contact-label::after {
+      left: auto;
+      right: 0;
+    }
 
     #footer-contact {
       grid-area: contact;
+      justify-self: end;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: flex-end;
+      text-align: right;
     }
     #footer-contact a {
       display: inline-flex;
@@ -1782,6 +1797,9 @@
     #footer-nav {
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
+      
     }
     #footer-nav ul {
       list-style: none;
@@ -1789,6 +1807,7 @@
       padding: 0;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      justify-items: center;
       gap: 0.75rem 2rem;
     }
     #footer-nav a {
@@ -1840,28 +1859,41 @@
       border-radius: 2px;
     }
 
-    /* Tablet: brand + contact stacked left, navigation right */
+    /* Tablet: brand left + contact right, navigation centered below */
     @media (max-width: 960px) {
       #footer-top {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-rows: auto auto 1fr;
+        grid-template-rows: auto 1fr auto;
         grid-template-areas:
-          "logo    nav"
-          "tagline nav"
-          "contact nav";
+          "logo    contact"
+          "tagline contact"
+          "nav     nav";
       }
-      #footer-contact { margin-top: 1rem; }
+      #footer-top > div:last-child { margin-top: 1.5rem; }
     }
 
-    /* Mobile: single column */
+    /* Mobile: single centered column */
     @media (max-width: 600px) {
       #footer-top {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: none;
-        grid-template-areas: "logo" "tagline" "contact" "nav";
+        grid-template-areas: "logo" "tagline" "nav" "contact";
         row-gap: 1.25rem;
+        text-align: center;
       }
-      #footer-contact { margin-top: 0.75rem; }
+      #footer-logo-wrap { justify-self: center; }
+      #footer-tagline { justify-self: center; }
+      #footer-contact {
+        justify-self: center;
+        align-items: center;
+        text-align: center;
+        margin-top: 1.25rem;
+      }
+      #footer-contact-label::after {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+      }
       #footer-top > div:last-child { margin-top: 1.25rem; }
       #footer-nav ul { gap: 0.85rem 1.25rem; }
       #footer-bottom {
