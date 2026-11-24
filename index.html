@@ -2003,7 +2003,7 @@
   </script>
 </footer>
 
-<!-- Cement Expo 2026 promo popup: once per session -->
+<!-- Cement Expo 2026 promo popup: shown on every page load -->
 <style>
   .psd-expo-popup { margin: auto; padding: 0; border: 0; background: #fff; width: min(600px, calc(100vw - 32px)); max-height: 90vh; overflow: visible; }
   .psd-expo-popup::backdrop { background: rgba(0, 0, 0, 0.7); }
@@ -2020,7 +2020,6 @@
   (function () {
     var dlg = document.getElementById('psd-expo-popup');
     if (!dlg || !dlg.showModal) return;
-    try { if (sessionStorage.getItem('psdExpoPopupShown')) return; } catch (e) {}
     var root = document.documentElement;
     dlg.querySelector('.psd-expo-popup__close').addEventListener('click', function () { dlg.close(); });
     // A click on the dialog box itself (not the poster or button) means the backdrop was clicked.
@@ -2029,8 +2028,7 @@
     window.addEventListener('load', function () {
       setTimeout(function () {
         var img = dlg.querySelector('img');
-        img.src = img.getAttribute('data-src'); // fetched only when shown, so repeat page views cost nothing
-        try { sessionStorage.setItem('psdExpoPopupShown', '1'); } catch (e) {}
+        img.src = img.getAttribute('data-src'); // fetched after page load so it never competes with page content
         root.classList.add('psd-expo-lock');
         dlg.showModal();
       }, 1000);
