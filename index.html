@@ -26,6 +26,16 @@
 
   <link rel="icon" href="assets\favicon-psd.png">
 
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5LS8V0GXE8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5LS8V0GXE8');
+</script>
+
   <style>
     /* ── TOKENS ── */
     :root {
@@ -1992,6 +2002,41 @@
     })();
   </script>
 </footer>
+
+<!-- Cement Expo 2026 promo popup: once per session -->
+<style>
+  .psd-expo-popup { margin: auto; padding: 0; border: 0; background: #fff; width: min(600px, calc(100vw - 32px)); max-height: 90vh; overflow: visible; }
+  .psd-expo-popup::backdrop { background: rgba(0, 0, 0, 0.7); }
+  .psd-expo-popup img { display: block; width: 100%; height: auto; max-height: 90vh; object-fit: contain; }
+  .psd-expo-popup__close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+  .psd-expo-popup__close:hover, .psd-expo-popup__close:focus-visible { background: #ef0b1a; outline: none; }
+  html.psd-expo-lock { overflow: hidden; }
+</style>
+<dialog class="psd-expo-popup" id="psd-expo-popup" aria-label="Cement Expo 2026">
+  <button type="button" class="psd-expo-popup__close" aria-label="Close">&times;</button>
+  <img data-src="assets/cement.webp" alt="Cement Expo 2026 promotional poster" width="1254" height="1254">
+</dialog>
+<script>
+  (function () {
+    var dlg = document.getElementById('psd-expo-popup');
+    if (!dlg || !dlg.showModal) return;
+    try { if (sessionStorage.getItem('psdExpoPopupShown')) return; } catch (e) {}
+    var root = document.documentElement;
+    dlg.querySelector('.psd-expo-popup__close').addEventListener('click', function () { dlg.close(); });
+    // A click on the dialog box itself (not the poster or button) means the backdrop was clicked.
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { root.classList.remove('psd-expo-lock'); });
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var img = dlg.querySelector('img');
+        img.src = img.getAttribute('data-src'); // fetched only when shown, so repeat page views cost nothing
+        try { sessionStorage.setItem('psdExpoPopupShown', '1'); } catch (e) {}
+        root.classList.add('psd-expo-lock');
+        dlg.showModal();
+      }, 1000);
+    });
+  })();
+</script>
 </body>
 </html>
 
