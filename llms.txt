@@ -1,0 +1,29 @@
+# PS Digitech
+
+> PS Digitech (PSD™) is a project management and engineering consultancy in India for industrial and infrastructure projects. It brings project management, Owner's Engineering, project engineering and digital project controls together to help organisations move from capital investment to a performance-ready asset.
+
+PS Digitech works with industrial project owners, infrastructure developers, manufacturing companies, EPC stakeholders, and banks, NBFCs and project-finance institutions. The website is a single page; the links below point to its sections.
+
+## Services
+
+- [Owner's Engineering & Project Management Consultancy](https://digitech-hr.net/#services)
+- [Project Transformation](https://digitech-hr.net/#services)
+- [Feasibility, DPR & Financial Assessment](https://digitech-hr.net/#services)
+- [Concept, Basic & Detailed Engineering](https://digitech-hr.net/#services)
+- [Engineering, Procurement & Vendor Coordination](https://digitech-hr.net/#services)
+- [Construction Management & Project Monitoring](https://digitech-hr.net/#services)
+- [Lender's Independent Engineering](https://digitech-hr.net/#lenders-engineering): independent technical reporting for banks, NBFCs, financial institutions and project-finance consortia
+- [Testing, Commissioning & Operational Readiness](https://digitech-hr.net/#services)
+
+## About
+
+- [Home](https://digitech-hr.net/)
+- [Our Approach](https://digitech-hr.net/#integrated-approach): an integrated approach connecting engineering decisions with cost, schedule, risk and execution
+- [Digital PMO & Project Controls](https://digitech-hr.net/#digital-project-controls): dashboards, exception reporting, critical-path monitoring, procurement tracking and risk registers
+- [About PSD](https://digitech-hr.net/#differentiators)
+- [Sectors](https://digitech-hr.net/#target-audiences)
+
+## Contact
+
+- [Discuss your project](https://digitech-hr.net/#enquiry-form): enquiry form
+- [Email](mailto:ankit.h@digitech-hr.net)

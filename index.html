@@ -18,22 +18,45 @@
    feasibility study and DPR consultancy,
    digital PMO and project controls ">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Self-hosted Google Fonts (OFL), latin subset, variable 400-700: no render-blocking third-party CSS -->
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(assets/fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(assets/fonts/space-grotesk-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  </style>
+
+  <link rel="ard" href="/.well-known/ard.json">
 
   <link rel="canonical" href="https://digitech-hr.net/" />
 
   <link rel="icon" href="assets\favicon-psd.png">
 
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5LS8V0GXE8"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
   gtag('config', 'G-5LS8V0GXE8');
+  // gtag.js loads on the first interaction or when the browser is idle after the load event (max 1.5s), so it never competes with rendering; the calls above stay queued in dataLayer until it arrives.
+  (function () {
+    var done = false, evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+    function loadGtag() {
+      if (done) return;
+      done = true;
+      evts.forEach(function (e) { window.removeEventListener(e, loadGtag); });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5LS8V0GXE8';
+      document.head.appendChild(s);
+    }
+    evts.forEach(function (e) { window.addEventListener(e, loadGtag, { once: true, passive: true }); });
+    window.addEventListener('load', function () {
+      if ('requestIdleCallback' in window) requestIdleCallback(loadGtag, { timeout: 1500 });
+      else setTimeout(loadGtag, 0);
+    });
+  })();
 </script>
 
   <style>
@@ -254,7 +277,7 @@
       color: var(--brand-accent-2);
       border-radius: 4px;
       transition: color 0.18s;
-    }
+    }                                         
     #nav .nav-dd-toggle:hover { color: var(--brand-accent); }
     #nav .nav-dd-toggle svg { width: 12px; height: 12px; transition: transform 0.2s var(--ease-out); }
     #nav .has-dropdown.open .nav-dd-toggle svg { transform: rotate(180deg); }
@@ -945,7 +968,7 @@
 <nav id="nav" aria-label="Main navigation">
   <div class="nav-inner">
     <a href="#hero" class="nav-logo" aria-label="PS Digitech — back to top">
-      <img src="assets/psd-logo-transparent.png" alt="PS Digitech logo" width="180" height="40">
+      <img src="assets/psd-logo-transparent.webp" alt="PS Digitech logo" width="180" height="40">
     </a>
 
     <div class="nav-menu" id="nav-menu">
@@ -1124,7 +1147,7 @@
     <!-- ── HERO ── -->
     <section class="page-hero" id="hero" aria-labelledby="hero-heading">
       <div class="page-hero-bg" aria-hidden="true">
-        <img src="assets/hero-industrial-project.webp" alt="" loading="eager" fetchpriority="high">
+        <img src="assets/hero-industrial-project.webp" width="1024" height="683" alt="" loading="eager" fetchpriority="high">
       </div>
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content">
@@ -1160,7 +1183,7 @@
             </blockquote>
           </div>
           <div class="problem-img reveal reveal-delay-2">
-            <img src="assets\data-challenges.webp" alt="Construction drawings spread across a table inside a building under construction" loading="lazy">
+            <img src="assets/data-challenges.webp" srcset="assets/data-challenges-800.webp 800w, assets/data-challenges.webp 1080w" sizes="(max-width: 768px) 100vw, 50vw" width="1080" height="810" alt="Construction drawings spread across a table inside a building under construction" loading="lazy">
           </div>
         </div>
       </div>
@@ -1171,7 +1194,7 @@
       <div class="container">
         <div class="split-band">
           <div class="split-image-col reveal">
-            <img src="assets\framework-approach.webp" alt="Engineers in hard hats and high-visibility jackets reviewing project drawings together on site" loading="lazy">
+            <img src="assets/framework-approach.webp" srcset="assets/framework-approach-800.webp 800w, assets/framework-approach.webp 1448w" sizes="(max-width: 768px) 100vw, 50vw" width="1448" height="1086" alt="Engineers in hard hats and high-visibility jackets reviewing project drawings together on site" loading="lazy">
           </div>
           <div class="split-content-col">
             <span class="kicker reveal">About PSD™</span>
@@ -1464,7 +1487,7 @@
             </div>
           </div>
           <div class="split-image-col reveal reveal-delay-1" style="border-radius:12px;overflow:hidden;min-height:420px;">
-            <img src="assets\lenders independent image.webp" alt="Construction crew placing concrete over steel reinforcement on a project site" loading="lazy">
+            <img src="assets/lenders%20independent%20image.webp" srcset="assets/lenders-independent-image-800.webp 800w, assets/lenders%20independent%20image.webp 1448w" sizes="(max-width: 768px) 100vw, 50vw" width="1448" height="1086" alt="Construction crew placing concrete over steel reinforcement on a project site" loading="lazy">
           </div>
         </div>
         <div class="lenders-grid">
@@ -1931,7 +1954,7 @@
       <div id="footer-brand">
         <a id="footer-logo-wrap" href="/" aria-label="PS DigiTech — Home">
           <img
-            src="assets/psd-logo-transparent.png"
+            src="assets/psd-logo-transparent.webp"
             alt="PS DigiTech"
             width="160"
             height="36"
@@ -2014,7 +2037,7 @@
 </style>
 <dialog class="psd-expo-popup" id="psd-expo-popup" aria-label="Cement Expo 2026">
   <button type="button" class="psd-expo-popup__close" aria-label="Close">&times;</button>
-  <img data-src="assets/cement.webp" alt="Cement Expo 2026 promotional poster" width="1254" height="1254">
+  <img data-src="assets/cement.webp" data-srcset="assets/cement-800.webp 800w, assets/cement.webp 1200w" sizes="min(600px, calc(100vw - 32px))" alt="Cement Expo 2026 promotional poster" width="1200" height="1200">
 </dialog>
 <script>
   (function () {
@@ -2028,6 +2051,7 @@
     window.addEventListener('load', function () {
       setTimeout(function () {
         var img = dlg.querySelector('img');
+        img.srcset = img.getAttribute('data-srcset');
         img.src = img.getAttribute('data-src'); // fetched after page load so it never competes with page content
         root.classList.add('psd-expo-lock');
         dlg.showModal();
