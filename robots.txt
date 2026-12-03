@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://digitech-hr.net/sitemap.xml
+Sitemap: https://digitech-hr.net/pseo-sitemap.xml
