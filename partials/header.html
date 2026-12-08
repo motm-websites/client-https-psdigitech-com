@@ -1,41 +1,41 @@
 <nav id="nav" aria-label="Main navigation">
   <div class="nav-inner">
-    <a href="#hero" class="nav-logo" aria-label="PS Digitech — back to top">
+    <a href="/#hero" class="nav-logo" aria-label="PS Digitech — back to top">
       <img src="assets/psd-logo-transparent.webp" alt="PS Digitech logo" width="180" height="40">
     </a>
 
     <div class="nav-menu" id="nav-menu">
       <ul class="nav-list" role="list">
-        <li class="nav-item"><a class="nav-link is-active" href="#hero" aria-current="location">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#differentiators">About PSD</a></li>
+        <li class="nav-item"><a class="nav-link is-active" href="/#hero" aria-current="location">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#differentiators">About PSD</a></li>
         <li class="nav-item has-dropdown">
           <div class="nav-split">
-            <a class="nav-link" href="#services" data-also="lenders-engineering">Services</a>
+            <a class="nav-link" href="/#services" data-also="lenders-engineering">Services</a>
             <button type="button" class="nav-dd-toggle" aria-expanded="false" aria-controls="nav-services-menu" aria-label="Show service list">
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
           <div class="nav-dropdown" id="nav-services-menu">
             <ul class="nav-dropdown-panel" role="list" aria-label="Services">
-              <li><a href="#services" data-service="1"><span class="nav-dd-num" aria-hidden="true">01</span>Owner’s Engineering &amp; Project Management Consultancy</a></li>
-              <li><a href="#services" data-service="2"><span class="nav-dd-num" aria-hidden="true">02</span>Project Transformation</a></li>
-              <li><a href="#services" data-service="3"><span class="nav-dd-num" aria-hidden="true">03</span>Feasibility, DPR &amp; Financial Assessment</a></li>
-              <li><a href="#services" data-service="4"><span class="nav-dd-num" aria-hidden="true">04</span>Concept, Basic &amp; Detailed Engineering</a></li>
-              <li><a href="#services" data-service="5"><span class="nav-dd-num" aria-hidden="true">05</span>Engineering, Procurement &amp; Vendor Coordination</a></li>
-              <li><a href="#services" data-service="6"><span class="nav-dd-num" aria-hidden="true">06</span>Construction Management &amp; Project Monitoring</a></li>
-              <li><a href="#lenders-engineering"><span class="nav-dd-num" aria-hidden="true">07</span>Lender’s Independent Engineering</a></li>
-              <li><a href="#services" data-service="8"><span class="nav-dd-num" aria-hidden="true">08</span>Testing, Commissioning &amp; Operational Readiness</a></li>
-              <li class="nav-dd-all"><a href="#services">View all services <span aria-hidden="true">→</span></a></li>
+              <li><a href="/#services" data-service="1"><span class="nav-dd-num" aria-hidden="true">01</span>Owner’s Engineering &amp; Project Management Consultancy</a></li>
+              <li><a href="/#services" data-service="2"><span class="nav-dd-num" aria-hidden="true">02</span>Project Transformation</a></li>
+              <li><a href="/#services" data-service="3"><span class="nav-dd-num" aria-hidden="true">03</span>Feasibility, DPR &amp; Financial Assessment</a></li>
+              <li><a href="/#services" data-service="4"><span class="nav-dd-num" aria-hidden="true">04</span>Concept, Basic &amp; Detailed Engineering</a></li>
+              <li><a href="/#services" data-service="5"><span class="nav-dd-num" aria-hidden="true">05</span>Engineering, Procurement &amp; Vendor Coordination</a></li>
+              <li><a href="/#services" data-service="6"><span class="nav-dd-num" aria-hidden="true">06</span>Construction Management &amp; Project Monitoring</a></li>
+              <li><a href="/#lenders-engineering"><span class="nav-dd-num" aria-hidden="true">07</span>Lender’s Independent Engineering</a></li>
+              <li><a href="/#services" data-service="8"><span class="nav-dd-num" aria-hidden="true">08</span>Testing, Commissioning &amp; Operational Readiness</a></li>
+              <li class="nav-dd-all"><a href="/#services">View all services <span aria-hidden="true">→</span></a></li>
             </ul>
           </div>
         </li>
-        <li class="nav-item"><a class="nav-link" href="#target-audiences">Sectors</a></li>
-        <li class="nav-item"><a class="nav-link" href="#digital-project-controls">Digital PMO</a></li>
-        <li class="nav-item"><a class="nav-link" href="#integrated-approach">Our Approach</a></li>
-        <li class="nav-item"><a class="nav-link" href="#problem-statement">Insights</a></li>
-        <li class="nav-item"><a class="nav-link" href="#enquiry-form">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#target-audiences">Sectors</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#digital-project-controls">Digital PMO</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#integrated-approach">Our Approach</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#problem-statement">Insights</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#enquiry-form">Contact</a></li>
       </ul>
-      <a href="#enquiry-form" class="nav-cta">Discuss Your Project</a>
+      <a href="/#enquiry-form" class="nav-cta">Discuss Your Project</a>
     </div>
 
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
@@ -99,7 +99,7 @@
 
         // Links: close menus; service items scroll to their card in #services.
         // Other links use normal anchor scrolling (offset by html scroll-padding-top).
-        nav.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        nav.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach(function (link) {
           link.addEventListener('click', function (e) {
             var n = parseInt(link.getAttribute('data-service'), 10);
             var card = n ? document.querySelectorAll('#services .service-card')[n - 1] : null;
@@ -118,7 +118,9 @@
         var topLinks = nav.querySelectorAll('.nav-list .nav-link');
         var linkFor = {};
         topLinks.forEach(function (a) {
-          var ids = [a.getAttribute('href').slice(1)].concat((a.getAttribute('data-also') || '').split(' '));
+          var hrefVal = a.getAttribute('href') || '';
+          var hashIdx = hrefVal.indexOf('#');
+          var ids = [hashIdx === -1 ? '' : hrefVal.slice(hashIdx + 1)].concat((a.getAttribute('data-also') || '').split(' '));
           ids.forEach(function (id) { if (id) linkFor[id] = a; });
         });
         function setActive(active) {
