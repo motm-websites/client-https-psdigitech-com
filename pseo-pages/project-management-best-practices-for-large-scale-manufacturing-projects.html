@@ -1,0 +1,1574 @@
+<!doctype html>
+<html lang="en" class="psd-expo-lock">
+<head>
+<base href="https://digitech-hr.net/" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Project Management Best Practices for Large-Scale Manufacturing Projects</title>
+<meta name="description" content="Project Management Best Practices for Large-Scale Manufacturing Projects: a guide to governance, risk, procurement, construction and commissioning." />
+<link rel="canonical" href="https://digitech-hr.net/pseo-pages/project-management-best-practices-for-large-scale-manufacturing-projects.html" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Project Management Best Practices for Large-Scale Manufacturing Projects","description":"Project Management Best Practices for Large-Scale Manufacturing Projects: a guide to governance, risk, procurement, construction and commissioning.","datePublished":"2026-12-17T10:21:21.043Z","author":{"@type":"Organization","name":"PS Digitech — Integrated Project Management & Engineering Consultancy"},"publisher":{"@type":"Organization","name":"PS Digitech — Integrated Project Management & Engineering Consultancy"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can an expansion project reduce disruption to an operating plant?","acceptedAnswer":{"@type":"Answer","text":"Reduce disruption by mapping interfaces with the operating plant and agreeing shutdown windows with operations before work begins. Assess isolation requirements and prepare a recovery plan, with controls tailored to the facility and applicable safety requirements."}},{"@type":"Question","name":"What should happen when project stakeholders cannot agree on a decision?","acceptedAnswer":{"@type":"Answer","text":"When stakeholders cannot agree, the decision owner should record the options, their impacts and the decision deadline, then escalate through the agreed project governance route. The outcome and any follow-up responsibilities should be documented and communicated to the affected teams."}},{"@type":"Question","name":"Which measures help show whether a plant is ready for handover?","acceptedAnswer":{"@type":"Answer","text":"Plant handover readiness can be assessed by tracking required system tests, closure of critical punch-list items, operator training and handover documents against agreed acceptance criteria. A milestone date alone does not demonstrate readiness."}}]}</script>
+<link rel="icon" href="https://digitech-hr.net/assets/favicon-psd.png" />
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+<style>
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(assets/fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(assets/fonts/space-grotesk-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  </style>
+<style>
+    /* ── TOKENS ── */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #ef0b1a;
+      --brand-accent-2: #172033;
+      --brand-accent-2-light: #1e2d47;
+      --canvas: #f7f7f8;
+      --panel: #ffffff;
+      --text-primary: #111111;
+      --text-secondary: #4a4f5a;
+      --text-muted: #6b7280;
+      --border: #e2e4e8;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+      --radius: 6px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 3px rgba(17,17,17,0.08), 0 1px 2px rgba(17,17,17,0.04);
+      --shadow-md: 0 4px 16px rgba(17,17,17,0.10), 0 2px 6px rgba(17,17,17,0.06);
+      --shadow-lg: 0 12px 40px rgba(17,17,17,0.12), 0 4px 12px rgba(17,17,17,0.07);
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      font-family: var(--font-body);
+      background: var(--brand-bg);
+      color: var(--text-primary);
+      overflow-x: clip;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg, video { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+    /* ── TYPOGRAPHY ── */
+    h1, h2, h3, h4, h5 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary); }
+    h1 { font-size: clamp(2rem, 4vw, 3.25rem); }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+    h3 { font-size: clamp(1.15rem, 2vw, 1.45rem); }
+    h4 { font-size: 1.05rem; font-weight: 600; }
+    p { font-size: 1rem; line-height: 1.75; color: var(--text-secondary); max-width: 68ch; }
+    .lead { font-size: 1.125rem; line-height: 1.8; color: var(--text-secondary); max-width: 65ch; }
+
+    /* ── LAYOUT UTILS ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+    .container--wide { max-width: 1400px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+    .section { padding: clamp(4rem, 8vw, 7rem) 0; }
+    .section--alt { background: var(--canvas); }
+    .section--dark { background: var(--brand-accent-2); color: #fff; }
+    .section--dark h2, .section--dark h3, .section--dark h4 { color: #fff; }
+    .section--dark p, .section--dark .lead { color: rgba(255,255,255,0.78); }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 1rem;
+    }
+    .kicker--light { color: rgba(255,255,255,0.6); }
+    .kicker--dark { color: var(--text-muted); }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 0.8125rem 1.875rem;
+      border-radius: var(--radius);
+      transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.18s var(--ease-out), box-shadow 0.2s var(--ease-out);
+      text-shadow: none;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+    .btn:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+    .btn--primary {
+      background: var(--brand-accent);
+      color: #fff;
+    }
+    .btn--primary:hover { background: #c8000f; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(239,11,26,0.3); }
+    .btn--outline {
+      background: transparent;
+      color: var(--brand-accent);
+      border: 2px solid var(--brand-accent);
+    }
+    .btn--outline:hover { background: var(--brand-accent); color: #fff; transform: translateY(-1px); }
+    .btn--ghost-white {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .btn--ghost-white:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+
+    /* ── SKIP LINK ── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      z-index: 9999;
+      background: var(--brand-accent);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 0 0 var(--radius) var(--radius);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ── HEADER / NAV (scoped to #nav) ── */
+    /* Keeps anchored sections clear of the fixed navbar */
+    html { scroll-padding-top: 88px; }
+    #nav {
+      --nav-h: 72px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-body);
+      transition: box-shadow 0.25s var(--ease-out);
+    }
+    #nav.scrolled { box-shadow: 0 1px 12px rgba(23,32,51,0.06); }
+    #nav .nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      height: var(--nav-h);
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 3vw, 2.5rem);
+    }
+    #nav .nav-logo {
+      display: flex;
+      align-items: center;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 4px;
+    }
+    #nav .nav-logo img {
+      height: 40px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      display: block;
+    }
+    #nav .nav-menu {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+      gap: 1.25rem;
+    }
+    #nav .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 0.125rem;
+      margin: 0 auto;
+    }
+    #nav .nav-item { position: relative; }
+    #nav .nav-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 0.7rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brand-accent-2);
+      white-space: nowrap;
+      border-radius: 4px;
+      transition: color 0.18s;
+    }
+    #nav .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0.7rem;
+      right: 0.7rem;
+      bottom: 4px;
+      height: 2px;
+      background: var(--brand-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease-out);
+    }
+    #nav .nav-link:hover,
+    #nav .nav-link.is-active { color: var(--brand-accent); }
+    #nav .nav-link.is-active::after { transform: scaleX(1); }
+
+    /* Services: link + submenu toggle */
+    #nav .nav-split { display: flex; align-items: center; }
+    #nav .nav-split .nav-link { padding-right: 0.15rem; }
+    #nav .nav-split .nav-link::after { right: 0.15rem; }
+    #nav .nav-dd-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 40px;
+      color: var(--brand-accent-2);
+      border-radius: 4px;
+      transition: color 0.18s;
+    }                                         
+    #nav .nav-dd-toggle:hover { color: var(--brand-accent); }
+    #nav .nav-dd-toggle svg { width: 12px; height: 12px; transition: transform 0.2s var(--ease-out); }
+    #nav .has-dropdown.open .nav-dd-toggle svg { transform: rotate(180deg); }
+    #nav .nav-dropdown {
+      position: absolute;
+      top: 100%;
+      left: -0.5rem;
+      width: 360px;
+      padding-top: calc((var(--nav-h) - 40px) / 2 + 1px);
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.18s, transform 0.18s var(--ease-out), visibility 0s linear 0.18s;
+    }
+    #nav .has-dropdown.open .nav-dropdown {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition-delay: 0s;
+    }
+    #nav .nav-dropdown-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--brand-accent);
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 16px 32px -12px rgba(23,32,51,0.14);
+      padding: 0.5rem;
+    }
+    #nav .nav-dropdown a {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius);
+      font-size: 0.86rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--brand-accent-2);
+      transition: background 0.15s, color 0.15s;
+    }
+    #nav .nav-dropdown a:hover { background: var(--canvas); color: var(--brand-accent); }
+    #nav .nav-dd-num {
+      flex-shrink: 0;
+      min-width: 1.25rem;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--brand-accent);
+    }
+    #nav .nav-dd-all {
+      margin-top: 0.35rem;
+      padding-top: 0.35rem;
+      border-top: 1px solid var(--border);
+    }
+    #nav .nav-dd-all a {
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+    }
+
+    #nav .nav-cta {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 1.25rem;
+      background: var(--brand-accent);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: var(--radius);
+      transition: background 0.18s;
+    }
+    #nav .nav-cta:hover { background: #c8000f; }
+
+    #nav .nav-toggle {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      margin-left: auto;
+      flex-shrink: 0;
+      border-radius: var(--radius);
+    }
+    #nav .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-accent-2);
+      border-radius: 2px;
+      transition: transform 0.25s var(--ease-out), opacity 0.2s;
+    }
+    #nav .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #nav .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    #nav .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    #nav a:focus-visible,
+    #nav button:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+
+    /* Desktop mouse: open Services on hover */
+    @media (hover: hover) and (min-width: 1181px) {
+      #nav .has-dropdown:hover .nav-dropdown {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition-delay: 0s;
+      }
+      #nav .has-dropdown:hover .nav-dd-toggle svg { transform: rotate(180deg); }
+    }
+
+    /* Tablet + mobile: hamburger menu */
+    @media (max-width: 1180px) {
+      #nav .nav-toggle { display: flex; }
+      #nav .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: calc(100vh - var(--nav-h));
+        max-height: calc(100dvh - var(--nav-h));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0.25rem clamp(1.25rem, 3vw, 2.5rem) 1.5rem;
+        background: #ffffff;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 16px 32px -16px rgba(23,32,51,0.18);
+      }
+      #nav.menu-open .nav-menu { display: flex; }
+      #nav .nav-list { flex-direction: column; align-items: stretch; gap: 0; margin: 0; }
+      #nav .nav-list > li { border-bottom: 1px solid var(--border); }
+      #nav .nav-link { height: auto; min-height: 52px; padding: 0; font-size: 1rem; }
+      #nav .nav-link::after { display: none; }
+      #nav .nav-split { justify-content: space-between; }
+      #nav .nav-split .nav-link { flex: 1; padding-right: 0; }
+      #nav .nav-dd-toggle { width: 48px; height: 48px; margin-right: -12px; }
+      #nav .nav-dd-toggle svg { width: 14px; height: 14px; }
+      #nav .nav-dropdown {
+        display: none;
+        position: static;
+        width: auto;
+        padding: 0 0 0.75rem;
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      #nav .has-dropdown.open .nav-dropdown { display: block; }
+      #nav .nav-dropdown-panel {
+        border: 0;
+        border-left: 2px solid var(--brand-accent);
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0 0 0 0.75rem;
+      }
+      #nav .nav-dropdown a { padding: 0.6rem 0.5rem; font-size: 0.9rem; }
+      #nav .nav-cta { width: 100%; min-height: 48px; margin-top: 1.25rem; font-size: 0.9375rem; }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-section {
+      padding: 0;
+      background: var(--brand-accent-2);
+      overflow: hidden;
+      border-top: 3px solid var(--brand-accent);
+    }
+    .marquee-track-wrap {
+      display: flex;
+      overflow: hidden;
+      padding: 1.1rem 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee-scroll 38s linear infinite;
+      white-space: nowrap;
+      will-change: transform;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 0 2.5rem;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+    .marquee-item::after {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      flex-shrink: 0;
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* ── HERO ── */
+    .page-hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .page-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        105deg,
+        rgba(23,32,51,0.88) 0%,
+        rgba(23,32,51,0.72) 50%,
+        rgba(23,32,51,0.45) 100%
+      );
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: clamp(6rem, 12vw, 9rem) 0 clamp(4rem, 8vw, 6rem);
+    }
+    .page-hero-inner {
+      max-width: 760px;
+    }
+    .page-hero-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      background: rgba(239,11,26,0.12);
+      border: 1px solid rgba(239,11,26,0.3);
+      border-radius: 4px;
+      padding: 0.3rem 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .page-hero-inner h1 {
+      color: #fff;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.35);
+      margin-bottom: 1.5rem;
+    }
+    .page-hero-inner h1 .accent-word { color: var(--brand-accent); }
+    .page-hero-inner .lead {
+      color: rgba(255,255,255,0.82);
+      max-width: 64ch;
+      margin-bottom: 0.75rem;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.2);
+    }
+    .page-hero-inner .lead-secondary {
+      font-size: 0.9375rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 60ch;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .page-hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* ── PROBLEM STATEMENT ── */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .problem-text p + p { margin-top: 1.25rem; }
+    .problem-img {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .problem-img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .problem-img::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(to top, rgba(23,32,51,0.5), transparent);
+    }
+    .problem-callout {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      border-left: 3px solid var(--brand-accent);
+      background: var(--canvas);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 768px) {
+      .problem-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .problem-img { order: -1; }
+    }
+
+    /* ── SPLIT BAND (load-bearing contract) ── */
+    .split-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: stretch;
+    }
+    .split-image-col {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      min-height: 380px;
+    }
+    .split-image-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+    .split-content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .split-content-col p + p { margin-top: 1.1rem; }
+
+    @media (max-width: 768px) {
+      .split-band { grid-template-columns: 1fr; gap: 2.5rem; }
+      .split-image-col { min-height: 260px; position: relative; }
+      .split-image-col img { position: static; width: 100%; height: 100%; object-fit: cover; min-height: 260px; }
+    }
+
+    /* ── SERVICES GRID ── */
+    .services-intro {
+      max-width: 56ch;
+      margin-bottom: 3.5rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .service-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.75rem;
+      transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out), border-color 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--brand-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .service-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: rgba(239,11,26,0.2); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+    .service-card p { font-size: 0.9rem; line-height: 1.65; color: var(--text-muted); max-width: none; }
+    .service-card .service-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(239,11,26,0.08);
+      color: var(--brand-accent);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      flex-shrink: 0;
+    }
+    .services-cta { text-align: center; }
+
+    @media (max-width: 960px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .services-grid { grid-template-columns: 1fr; } }
+
+    /* ── DIGITAL CONTROLS ── */
+    .digital-hero-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 3.5rem;
+    }
+    .digital-hero-img img { width: 100%; aspect-ratio: 16/7; object-fit: cover; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.25rem;
+    }
+    .feature-chip {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .feature-chip:hover { background: rgba(255,255,255,0.1); border-color: rgba(239,11,26,0.4); }
+    .feature-chip h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.6rem; color: #fff; line-height: 1.3; }
+    .feature-chip p { font-size: 0.825rem; line-height: 1.6; color: rgba(255,255,255,0.65); max-width: none; }
+    .feature-chip .feature-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(239,11,26,0.15);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .feature-icon svg { width: 16px; height: 16px; stroke: var(--brand-accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    @media (max-width: 1080px) { .features-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 680px) { .features-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 440px) { .features-grid { grid-template-columns: 1fr; } }
+
+    /* ── DIFFERENTIATORS ── */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .diff-card {
+      padding: 2rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      position: relative;
+    }
+    .diff-card .diff-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(239,11,26,0.12);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .diff-card h4 {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: var(--text-primary);
+    }
+    .diff-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; max-width: none; }
+
+    @media (max-width: 900px) { .diff-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .diff-grid { grid-template-columns: 1fr; } }
+
+    /* ── AUDIENCE SEGMENTS ── */
+    .audience-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .audience-tab {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.5rem 1.1rem;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      color: var(--text-secondary);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+      min-height: 36px;
+    }
+    .audience-tab:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+    .audience-tab.active { background: var(--brand-accent); color: #fff; border-color: var(--brand-accent); }
+    .audience-panel { display: none; }
+    .audience-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; animation: fade-in 0.3s var(--ease-out); }
+    .audience-panel-body p + p { margin-top: 1rem; }
+    .audience-panel-visual {
+      background: var(--canvas);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+    }
+    .audience-panel-visual h4 { margin-bottom: 0.5rem; color: var(--brand-accent); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .audience-panel-visual ul { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .audience-panel-visual li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; }
+    .audience-panel-visual li::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); flex-shrink: 0; margin-top: 0.45em; }
+
+    @keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 680px) {
+      .audience-panel.active { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    /* ── LENDER'S ENGINEERING ── */
+    .lenders-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .lenders-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .lenders-item:hover { background: rgba(255,255,255,0.09); border-color: rgba(239,11,26,0.4); }
+    .lenders-item .l-num {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--brand-accent);
+      margin-bottom: 0.75rem;
+      opacity: 0.6;
+    }
+    .lenders-item h4 { font-size: 0.9rem; font-weight: 600; color: #fff; margin-bottom: 0.5rem; line-height: 1.3; }
+    .lenders-item p { font-size: 0.825rem; color: rgba(255,255,255,0.62); line-height: 1.6; max-width: none; }
+
+    @media (max-width: 1020px) { .lenders-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .lenders-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 440px) { .lenders-grid { grid-template-columns: 1fr; } }
+
+    /* ── ENQUIRY FORM ── */
+    .form-wrap {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 4rem;
+      align-items: start;
+    }
+    .form-aside h3 { margin-bottom: 1rem; }
+    .form-aside p + p { margin-top: 1rem; }
+    .form-aside .contact-info { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-line { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--text-secondary); }
+    .contact-line svg { width: 18px; height: 18px; stroke: var(--brand-accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    .enquiry-form { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-md); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1.25rem; }
+    .form-group:last-of-type { margin-bottom: 0; }
+    .form-label { font-size: 0.8125rem; font-weight: 600; color: var(--text-primary); }
+    .form-control {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+      background: var(--canvas);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      transition: border-color 0.18s, box-shadow 0.18s;
+      width: 100%;
+    }
+    .form-control::placeholder { color: var(--text-muted); }
+    .form-control:focus { outline: none; border-color: var(--brand-accent); box-shadow: 0 0 0 3px rgba(239,11,26,0.1); }
+    textarea.form-control { resize: vertical; min-height: 110px; }
+    .form-submit { width: 100%; margin-top: 1.5rem; }
+    .form-message { margin-top: 1rem; padding: 0.875rem 1rem; border-radius: var(--radius); font-size: 0.9rem; font-weight: 500; display: none; }
+    .form-message.success { display: block; background: rgba(22,163,74,0.1); color: #15803d; border: 1px solid rgba(22,163,74,0.25); }
+    .form-message.error { display: block; background: rgba(239,11,26,0.08); color: #c8000f; border: 1px solid rgba(239,11,26,0.2); }
+
+    @media (max-width: 900px) { .form-wrap { grid-template-columns: 1fr; gap: 2.5rem; } }
+    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+    /* ── CLOSING CTA ── */
+    .closing-cta-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .closing-cta-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .closing-cta-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .closing-cta-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(23,32,51,0.92) 0%, rgba(23,32,51,0.80) 100%);
+    }
+    .closing-cta-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .closing-cta-inner h2 { color: #fff; margin-bottom: 1.25rem; }
+    .closing-cta-inner .lead { color: rgba(255,255,255,0.78); margin: 0 auto 2.5rem; }
+    .closing-cta-inner .actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── ENTRANCE ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    .service-card.reveal, .diff-card.reveal, .feature-chip.reveal, .lenders-item.reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
+    }
+    .service-card.in, .diff-card.in, .feature-chip.in, .lenders-item.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── SECTION HEADING CLUSTER ── */
+    .section-head { margin-bottom: 3.5rem; }
+    .section-head h2 { margin-bottom: 0.75rem; }
+    .section-head .lead { margin-top: 0; }
+
+    /* ── REDUCED MOTION ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .marquee-track { animation: none; }
+    }
+
+    /* ── FOOTER (this page's own — the shared footer is injected but we add a simple one) ── */
+    /* No footer here — shared footer is injected automatically */
+
+  </style>
+<style>.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+<style>
+    /* pause body rule (must reach pseudo-elements) */
+    body.paused *, body.paused *::before, body.paused *::after {
+      animation-play-state: paused !important;
+    }
+  </style>
+<style>
+  .psd-expo-popup { margin: auto; padding: 0; border: 0; background: #fff; width: min(600px, calc(100vw - 32px)); max-height: 90vh; overflow: visible; }
+  .psd-expo-popup::backdrop { background: rgba(0, 0, 0, 0.7); }
+  .psd-expo-popup img { display: block; width: 100%; height: auto; max-height: 90vh; object-fit: contain; }
+  .psd-expo-popup__close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+  .psd-expo-popup__close:hover, .psd-expo-popup__close:focus-visible { background: #ef0b1a; outline: none; }
+  html.psd-expo-lock { overflow: hidden; }
+</style>
+<script>window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5LS8V0GXE8');
+  // gtag.js loads on the first interaction or when the browser is idle after the load event (max 1.5s), so it never competes with rendering; the calls above stay queued in dataLayer until it arrives.
+  (function () {
+    var done = false, evts = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+    function loadGtag() {
+      if (done) return;
+      done = true;
+      evts.forEach(function (e) { window.removeEventListener(e, loadGtag); });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5LS8V0GXE8';
+      document.head.appendChild(s);
+    }
+    evts.forEach(function (e) { window.addEventListener(e, loadGtag, { once: true, passive: true }); });
+    window.addEventListener('load', function () {
+      if ('requestIdleCallback' in window) requestIdleCallback(loadGtag, { timeout: 1500 });
+      else setTimeout(loadGtag, 0);
+    });
+  })();</script>
+<style>
+  /* Only the generated-content region is styled here — the site's own
+     linked stylesheet(s) above already style the captured header/footer,
+     and this must never override that (no :root/body-level rules here,
+     unlike the fallback template below). */
+  /* FIX (H1 hidden behind the destination site's own header): the captured
+     headerHtml/navHtml above is rendered as a real sibling element directly
+     before this <main>, and on a real site that header is very often
+     position:fixed/sticky in the SITE'S OWN linked stylesheet — confirmed
+     the exact same failure mode renderPage.js already had to fix for
+     internally-hosted pages (see that file's buildContainerStyle(), which
+     uses this same 7rem value for this same reason). The previous 3rem here
+     was never enough clearance for a real fixed header, so the H1 rendered
+     partly or fully underneath it. readSite/websiteSnapshot don't measure a
+     captured header's actual rendered height (no reliable way to do that
+     from markup alone), so — matching renderPage.js's own already-proven
+     fix — this uses a fixed, generous value in the same 7rem range rather
+     than a detected one; on a site whose header is normal-flow (not fixed),
+     this just reads as extra breathing room, not a bug. */
+  .pseo-generated-content { max-width: 760px; margin: 0 auto; padding: 7rem 1.5rem 4rem; font-size: 1.125rem; line-height: 1.75; font-family: Inter, system-ui, sans-serif; background-color: rgb(255, 255, 255); color: rgb(17, 17, 17); }
+  .pseo-generated-content .pseo-hero { border-left: 3px solid rgb(239, 11, 26); padding-left: 1rem; margin-bottom: 2.5rem; }
+  /* font-weight is explicit on every heading rule below, not left to the
+     browser default — confirmed on a real live page that the destination
+     site's OWN linked stylesheet (Tailwind's Preflight base layer) sets
+     h1-h6 { font-weight: inherit }, which silently strips the default bold
+     weight from every heading in this content region. A class-qualified
+     selector here already wins on specificity over that bare-tag Preflight
+     rule, so declaring the weight explicitly is enough — no !important
+     needed. */
+  .pseo-generated-content .pseo-hero h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; margin: 0 0 1rem; font-family: "Space Grotesk", system-ui, sans-serif; }
+  /* Paragraph spacing — confirmed missing on a real live page (quickicp.com):
+     the destination site's own stylesheet zeroes paragraph margin entirely
+     (p{margin:0;padding:0}, part of the same Tailwind reset that strips
+     heading bold-weight), so generated paragraphs ran together with no
+     visible gap between them at all. This is the one rule that was missing
+     from this fix the first time — headings/tables were covered, plain <p>
+     spacing wasn't. */
+  .pseo-generated-content p { margin: 0 0 0.85rem; }
+  /* List spacing — confirmed missing entirely (no rule at all previously):
+     the same destination-site reset that zeroes paragraph margin typically
+     also strips list margin/padding, so a generated <ul>/<ol> ran together
+     with no indent and no gap from surrounding paragraphs. */
+  .pseo-generated-content ul,
+  .pseo-generated-content ol { margin: 0 0 0.85rem; padding-left: 1.5rem; }
+  .pseo-generated-content ul { list-style: disc; }
+  .pseo-generated-content ol { list-style: decimal; }
+  .pseo-generated-content li { margin-bottom: 0.5rem; }
+  .pseo-generated-content .pseo-section { margin: 2.5rem 0; }
+  .pseo-generated-content .pseo-section h2 { font-size: 1.5rem; font-weight: 700; border-bottom: 2px solid color-mix(in srgb, currentColor 18%, transparent); padding-bottom: 0.4rem; }
+  .pseo-generated-content .pseo-section h3 { font-size: 1.2rem; font-weight: 700; }
+  .pseo-generated-content .pseo-faq { margin-top: 3rem; }
+  .pseo-generated-content .pseo-references { margin-top: 3rem; }
+  /* FAQ + CTA heading font-weight — confirmed missing on a real live page:
+     the earlier heading fix only covered .pseo-section h2/h3, not these two
+     other headings (same "Frequently Asked Questions"/CTA headline text,
+     just living under a different class), so both were still silently
+     stripped of bold weight by the same Preflight h1-h6{font-weight:inherit}
+     reset described above. */
+  .pseo-generated-content .pseo-faq h2 { font-size: 1.5rem; font-weight: 700; }
+  .pseo-generated-content .faq-item { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 0.75rem; padding: 0.9rem 1.1rem; margin-bottom: 0.75rem; }
+  .pseo-generated-content .faq-item summary { cursor: pointer; font-weight: 600; }
+  .pseo-generated-content .faq-answer { margin-top: 0.6rem; }
+  .pseo-generated-content .pseo-cta { margin-top: 3rem; padding: 2rem; border-radius: 1rem; background: rgba(239, 11, 26, 0.08); text-align: center; }
+  .pseo-generated-content .pseo-cta h2 { font-size: 1.5rem; font-weight: 700; }
+  .pseo-generated-content .pseo-cta-button { display: inline-block; margin-top: 1rem; padding: 0.7rem 1.6rem; border-radius: 999px; background: rgb(239, 11, 26); color: #fff; text-decoration: none; font-weight: 600; cursor: pointer; transition: opacity 0.2s ease; }
+  .pseo-generated-content .pseo-cta-button:hover { opacity: 0.9; }
+  .pseo-generated-content .pseo-resource-cta { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+  .pseo-generated-content .pseo-resource-cta p { margin: 0; }
+  .pseo-generated-content .pseo-resource-cta-button { display: inline-block; padding: 0.3rem 0.85rem; margin: 0 0.15rem; border-radius: 999px; border: 1.5px solid rgb(239, 11, 26); color: rgb(239, 11, 26); font-weight: 600; font-size: 0.9em; text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+  .pseo-generated-content .pseo-resource-cta-button:hover { background-color: rgb(239, 11, 26); color: #fff; }
+  /* Table CSS — confirmed missing entirely before this change. The
+     destination site's own stylesheet (Tailwind Preflight) sets a bare
+     table { border-collapse: collapse } with no visible border/padding of
+     its own, so an AI-written <table> (already correct, semantic
+     <thead>/<tbody>/<th>/<td> markup — contentWriter.js needs no change)
+     rendered completely bare without these rules. */
+  .pseo-generated-content table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+  .pseo-generated-content th,
+  .pseo-generated-content td { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding: 0.65rem 0.9rem; text-align: left; vertical-align: top; }
+  .pseo-generated-content thead th { background: color-mix(in srgb, currentColor 5%, transparent); font-weight: 700; }
+  /* Form-control reset — confirmed via real computed styles on a live page
+     (a contentWriter.js-generated illustrative calculator uses plain
+     semantic <form>/<fieldset>/<legend>/<input> markup, with no class of its
+     own for either this stylesheet or the destination site's own CSS to
+     target). Neither layer styles these tags at all, so they were rendering
+     with the raw browser default — confirmed on a real page: <fieldset>
+     computed to 'border: 2px groove rgb(240, 240, 240)' (no background —
+     the "light-gray panel" is this default groove border's own two-tone
+     bevel, not a fill color), reading as an unintended boxed panel with no
+     visual relationship to the destination site's own design. 'min-width: 0'
+     isn't decorative — it neutralizes <fieldset>'s own default
+     'min-width: min-content', a well-known browser layout quirk (can cause
+     overflow in a constrained container) unrelated to appearance.
+     'font: inherit' on the form-control tags is the same minimal,
+     non-opinionated normalize every common CSS reset (including the
+     destination site's own Tailwind Preflight) already applies elsewhere —
+     it only stops a control from rendering in the OS-default UI font
+     instead of matching the surrounding generated prose; no new visual
+     language is added anywhere in this block. */
+  .pseo-generated-content fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .pseo-generated-content legend { padding: 0; }
+  .pseo-generated-content input,
+  .pseo-generated-content select,
+  .pseo-generated-content textarea,
+  .pseo-generated-content button { font: inherit; }
+
+  .pseo-generated-content section:not(.pseo-cta) { padding: 0; background: transparent; }
+  .pseo-generated-content .pseo-section { margin: 0; }
+  .pseo-generated-content p { margin: 0 0 1.25rem; max-width: none; color: rgb(17, 17, 17); }
+  .pseo-generated-content ul, .pseo-generated-content ol { margin: 0 0 1.25rem; padding-left: 1.5rem; }
+  .pseo-generated-content ul { list-style: disc; }
+  .pseo-generated-content ol { list-style: decimal; }
+  .pseo-generated-content li { margin-bottom: 0.5rem; color: rgb(17, 17, 17); }
+  .pseo-generated-content li::marker { color: rgb(239, 11, 26); }
+  .pseo-generated-content h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); font-weight: 700; line-height: 1.25; margin: 3rem 0 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-family: "Space Grotesk", system-ui, sans-serif; color: rgb(17, 17, 17); }
+  .pseo-generated-content h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 600; line-height: 1.35; margin: 2.25rem 0 0.75rem; font-family: "Space Grotesk", system-ui, sans-serif; color: rgb(17, 17, 17); }
+  .pseo-generated-content h4 { font-size: 1.05rem; font-weight: 600; line-height: 1.4; margin: 1.75rem 0 0.5rem; color: rgb(17, 17, 17); }
+  .pseo-generated-content .pseo-faq h2, .pseo-generated-content .pseo-references h2, .pseo-generated-content .pseo-data-sources h2 { margin-top: 3rem; }
+  .pseo-generated-content .pseo-cta h2 { margin-top: 0; padding-bottom: 0; border-bottom: none; }
+  .pseo-generated-content a:not(.pseo-cta-button):not(.pseo-resource-cta-button) { color: #1d4ed8; text-decoration: underline; text-underline-offset: 2px; }
+  .pseo-generated-content a:not(.pseo-cta-button):not(.pseo-resource-cta-button):hover { opacity: 0.85; }
+  .pseo-generated-content th, .pseo-generated-content td { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding: 0.65rem 0.9rem; text-align: left; vertical-align: top; }
+  .pseo-generated-content thead th { background: color-mix(in srgb, currentColor 5%, transparent); color: inherit; }
+  .pseo-generated-content table p { margin: 0; }
+  @media (max-width: 640px) { .pseo-generated-content table { display: block; overflow-x: auto; } }
+  .pseo-generated-content .pseo-references ul { list-style: none; padding-left: 0; margin: 0; }
+  .pseo-generated-content .pseo-references a { font-weight: 500; }
+
+  .pseo-generated-content:has(.pseo-layout) { max-width: 1200px; }
+.pseo-generated-content .pseo-layout-shell{container-type:inline-size;width:100%}
+.pseo-generated-content .pseo-layout{display:grid;gap:2.5rem;align-items:start;max-width:1180px;margin:0 auto}
+.pseo-generated-content .pseo-layout--left{grid-template-columns:240px minmax(0,1fr)}
+.pseo-generated-content .pseo-layout--right{grid-template-columns:minmax(0,1fr) 240px}
+.pseo-generated-content .pseo-layout--right > .pseo-aside{order:2}
+.pseo-generated-content .pseo-main{min-width:0}
+.pseo-generated-content .pseo-aside{position:sticky;top:6rem;display:flex;flex-direction:column;gap:1rem;max-height:calc(100vh - 7.5rem);overflow:auto}
+.pseo-generated-content .pseo-toc-nav{flex:0 1 auto;min-height:0;overflow:auto;border:1px solid color-mix(in srgb, currentColor 18%, transparent);border-radius:10px;padding:1rem 1.1rem;background:transparent;color:inherit}
+.pseo-generated-content .pseo-toc-title{margin:0 0 .6rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:inherit;opacity:.7}
+.pseo-generated-content .pseo-toc-nav ol{margin:0;padding-left:1.1rem;list-style:decimal}
+.pseo-generated-content .pseo-toc-nav li{margin:.35rem 0;font-size:.9rem;line-height:1.4}
+.pseo-generated-content .pseo-toc-nav.pseo-toc-nav a{color:inherit;text-decoration:none}
+.pseo-generated-content .pseo-toc-nav.pseo-toc-nav a:hover{color:rgb(239, 11, 26);text-decoration:underline}
+.pseo-generated-content .pseo-aside-cta{flex:none}
+.pseo-generated-content a.pseo-aside-cta-button.pseo-aside-cta-button{display:block;padding:.85rem 1rem;border-radius:10px;background:rgb(239, 11, 26);color:#fff;font-weight:700;font-size:.95rem;line-height:1.35;text-align:center;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.pseo-generated-content a.pseo-aside-cta-button.pseo-aside-cta-button:hover{filter:brightness(1.08);text-decoration:none}
+.pseo-generated-content .pseo-cta-card,.pseo-generated-content .pseo-cta-interactive{border:1px solid color-mix(in srgb, currentColor 18%, transparent);border-radius:10px;padding:1.1rem 1.2rem;background:color-mix(in srgb, currentColor 5%, transparent);color:inherit}
+.pseo-generated-content .pseo-cta-interactive{margin-top:3rem;padding:2rem}
+.pseo-generated-content .pseo-cta-card-title{margin:0 0 .5rem;font-weight:700;font-size:1.05rem;line-height:1.35}
+.pseo-generated-content .pseo-cta-card-body p{margin:0 0 .6rem;font-size:.92rem;line-height:1.55}
+.pseo-generated-content a.pseo-cta-card-button.pseo-cta-card-button{display:inline-block;margin-top:.75rem;padding:.65rem 1.25rem;border-radius:9999px;background:rgb(239, 11, 26);color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
+.pseo-generated-content .pseo-cta-question{margin:.9rem 0}
+.pseo-generated-content .pseo-cta-q{margin:0 0 .45rem;font-weight:600;font-size:.95rem}
+.pseo-generated-content .pseo-cta-choices{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.pseo-generated-content .pseo-cta-choices.pseo-cta-choices a{display:inline-block;padding:.35rem .8rem;border:1.5px solid rgb(239, 11, 26);border-radius:9999px;color:rgb(239, 11, 26);font-size:.85rem;font-weight:600;text-decoration:none}
+.pseo-generated-content h2[id],.pseo-generated-content h3[id],.pseo-generated-content h4[id]{scroll-margin-top:6rem}
+@container (max-width: 860px){.pseo-generated-content .pseo-layout,.pseo-generated-content .pseo-layout--left,.pseo-generated-content .pseo-layout--right{grid-template-columns:minmax(0,1fr)}.pseo-generated-content .pseo-layout--right > .pseo-aside{order:0}.pseo-generated-content .pseo-aside{position:static;max-height:none}.pseo-generated-content .pseo-aside-cta{display:none}.pseo-generated-content .pseo-toc-nav{overflow:visible}}
+a.pseo-floating-cta.pseo-floating-cta{position:fixed !important;left:1.25rem !important;right:auto !important;bottom:1.25rem !important;top:auto !important;z-index:2147483000 !important;display:inline-block !important;max-width:calc(100vw - 2.5rem);padding:.85rem 1.4rem;border-radius:9999px;background:rgb(239, 11, 26);color:#fff;font-weight:700;font-size:.95rem;line-height:1.3;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem !important}
+@media (max-width: 640px){a.pseo-floating-cta.pseo-floating-cta,a.pseo-floating-cta.pseo-floating-cta--right{left:1rem !important;right:1rem !important;text-align:center}}
+
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="PS Digitech — back to top">
+      <img src="assets/psd-logo-transparent.webp" alt="PS Digitech logo" width="180" height="40">
+    </a>
+
+    <div class="nav-menu" id="nav-menu">
+      <ul class="nav-list" role="list">
+        <li class="nav-item"><a class="nav-link is-active" href="#hero" aria-current="location">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#differentiators">About PSD</a></li>
+        <li class="nav-item has-dropdown">
+          <div class="nav-split">
+            <a class="nav-link" href="#services" data-also="lenders-engineering">Services</a>
+            <button type="button" class="nav-dd-toggle" aria-expanded="false" aria-controls="nav-services-menu" aria-label="Show service list">
+              <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+          </div>
+          <div class="nav-dropdown" id="nav-services-menu">
+            <ul class="nav-dropdown-panel" role="list" aria-label="Services">
+              <li><a href="#services" data-service="1"><span class="nav-dd-num" aria-hidden="true">01</span>Owner’s Engineering &amp; Project Management Consultancy</a></li>
+              <li><a href="#services" data-service="2"><span class="nav-dd-num" aria-hidden="true">02</span>Project Transformation</a></li>
+              <li><a href="#services" data-service="3"><span class="nav-dd-num" aria-hidden="true">03</span>Feasibility, DPR &amp; Financial Assessment</a></li>
+              <li><a href="#services" data-service="4"><span class="nav-dd-num" aria-hidden="true">04</span>Concept, Basic &amp; Detailed Engineering</a></li>
+              <li><a href="#services" data-service="5"><span class="nav-dd-num" aria-hidden="true">05</span>Engineering, Procurement &amp; Vendor Coordination</a></li>
+              <li><a href="#services" data-service="6"><span class="nav-dd-num" aria-hidden="true">06</span>Construction Management &amp; Project Monitoring</a></li>
+              <li><a href="#lenders-engineering"><span class="nav-dd-num" aria-hidden="true">07</span>Lender’s Independent Engineering</a></li>
+              <li><a href="#services" data-service="8"><span class="nav-dd-num" aria-hidden="true">08</span>Testing, Commissioning &amp; Operational Readiness</a></li>
+              <li class="nav-dd-all"><a href="#services">View all services <span aria-hidden="true">→</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#target-audiences">Sectors</a></li>
+        <li class="nav-item"><a class="nav-link" href="#digital-project-controls">Digital PMO</a></li>
+        <li class="nav-item"><a class="nav-link" href="#integrated-approach">Our Approach</a></li>
+        <li class="nav-item"><a class="nav-link" href="#problem-statement">Insights</a></li>
+        <li class="nav-item"><a class="nav-link" href="#enquiry-form">Contact</a></li>
+      </ul>
+      <a href="#enquiry-form" class="nav-cta">Discuss Your Project</a>
+    </div>
+
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  
+</nav>
+<main class="pseo-generated-content prose">
+  <div class="pseo-hero">
+    <h1>Project Management Best Practices for Large-Scale Manufacturing Projects</h1>
+  </div>
+  <div class="pseo-layout-shell"><div class="pseo-layout pseo-layout--left"><aside class="pseo-aside"><nav class="pseo-toc-nav" aria-label="On this page"><p class="pseo-toc-title">On this page</p><ol><li><a href="/pseo-pages/project-management-best-practices-for-large-scale-manufacturing-projects.html#what-are-the-core-practices-for-managing-a-large-manufacturing-project">What are the core practices for managing a large manufacturing project?</a></li><li><a href="/pseo-pages/project-management-best-practices-for-large-scale-manufacturing-projects.html#1-establish-feasibility-and-a-measurable-project-baseline">1. Establish feasibility and a measurable project baseline</a></li><li><a href="/pseo-pages/project-management-best-practices-for-large-scale-manufacturing-projects.html#2-set-project-governance-and-control-scope-changes">2. Set project governance and control scope changes</a></li><li><a href="/pseo-pages/project-management-best-practices-for-large-scale-manufacturing-projects.html#3-integrate-engineering-schedule-cost-and-risk-controls">3. Integrate engineering, schedule, cost and risk controls</a></li><li><a href="/pseo-pages/project-management-best-practices-for-large-scale-manufacturing-projects.html#4-coordinate-procurement-and-vendor-interfaces">4. Coordinate procurement and vendor interfaces</a></li><li><a href="/pseo-pages/project-management-best-practices-for-large-scale-manufacturing-projects.html#5-monitor-construction-quality-and-safety">5. Monitor construction, quality and safety</a></li><li><a href="/pseo-pages/project-management-best-practices-for-large-scale-manufacturing-projects.html#6-plan-commissioning-and-operational-readiness-before-handover">6. Plan commissioning and operational readiness before handover</a></li></ol></nav><div class="pseo-aside-cta"><a class="pseo-aside-cta-button" href="/#enquiry-form">Need support managing your manufacturing project?</a></div></aside><div class="pseo-main"><section class="pseo-section">
+<h2 id="what-are-the-core-practices-for-managing-a-large-manufacturing-project">What are the core practices for managing a large manufacturing project?</h2>
+<p>Project Management Best Practices for Large-Scale Manufacturing Projects include stage-gated planning, clear decision rights, integrated controls, active risk and interface management, safe execution and readiness-led handover. Apply these practices to new facilities and expansions, scaling controls to project complexity.</p>
+<p>The following table illustrates practical controls and measures across the project lifecycle.</p>
+<table>
+ <thead>
+ <tr><th>Stage</th><th>Key control</th><th>Measure</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>Feasibility</td><td>Stage-gate review</td><td>Approved gate deliverables</td></tr>
+ <tr><td>Governance</td><td>Decision tracking</td><td>Overdue decisions</td></tr>
+ <tr><td>Engineering</td><td>Design coordination</td><td>Drawing status</td></tr>
+ <tr><td>Procurement</td><td>Delivery tracking</td><td>Long-lead delivery status</td></tr>
+ <tr><td>Construction</td><td>Safety and progress monitoring</td><td>Verified progress</td></tr>
+ <tr><td>Commissioning</td><td>Readiness and handover review</td><td>Completed handover dossiers</td></tr>
+ </tbody>
+</table>
+</section>
+<section class="pseo-section">
+<h2 id="1-establish-feasibility-and-a-measurable-project-baseline">1. Establish feasibility and a measurable project baseline</h2>
+<p>Start manufacturing project management by defining what the facility must deliver and what could constrain it. Establish:</p>
+<ul>
+<li>Required production capacity, product specifications and quality requirements.</li>
+<li>Site and utility constraints, interfaces with existing operations, and the intended startup date.</li>
+<li>Technical alternatives, with their implementation and operational implications.</li>
+</ul>
+<p>Before seeking investment approval, document the initial scope, capital estimate, schedule, assumptions and risk exposure. Assign an owner and acceptance criteria to each feasibility deliverable so that decisions have a clear basis.</p>
+<p><strong>Hypothetical expansion:</strong> Before approving a new production line, an owner checks whether existing utility capacity can support it without disrupting current operations. For a broader starting point, see the guide to <a href="/pseo-pages/step-by-step-guide-to-planning-a-new-manufacturing-plant.html">planning a new manufacturing plant</a>.</p>
+</section>
+<section class="pseo-section">
+<h2 id="2-set-project-governance-and-control-scope-changes">2. Set project governance and control scope changes</h2>
+<p>Effective project governance makes decision rights and interfaces clear across the owner, operations, engineering, procurement and contractors, as well as lenders where relevant. Use a responsibility matrix to identify who recommends, approves and carries out decisions.</p>
+
+<p>Set a regular review cadence, maintain a decision log and agree escalation thresholds with the owner. This gives teams a clear route for resolving issues that exceed their authority.</p>
+
+<p>Require every change request to document its scope, cost, schedule, safety and operational impacts before an authorised decision. Record approved changes against the project baseline so subsequent reporting reflects the revised commitments.</p>
+
+<p>For example, a proposed layout change may alter equipment access, require civil works revisions and affect delivery dates. Engineering, construction, procurement and operations should review those impacts before approval. See the guide to <a href="/pseo-pages/how-to-manage-scope-changes-in-engineering-projects.html">managing scope changes in engineering projects</a> for more detail.</p>
+</section>
+<section class="pseo-section">
+<h2 id="3-integrate-engineering-schedule-cost-and-risk-controls">3. Integrate engineering, schedule, cost and risk controls</h2>
+<p>Connected controls give the owner visibility of how engineering decisions affect delivery, cost and risk. Coordinate specifications, drawings, bills of quantities and engineering interfaces so teams work from consistent information.</p>
+<ul>
+<li><strong>Schedule:</strong> Maintain an integrated baseline with milestones, critical-path dependencies and named update owners. In <a href="/pseo-pages/guide-to-project-planning-and-scheduling-for-epc-projects.html">EPC project scheduling</a>, connect design releases, equipment delivery and site work, and compare forecast completion with the approved baseline.</li>
+<li><strong>Cost:</strong> Track commitments, actual costs, approved changes, contingency usage and forecast final cost against the budget. The forecast includes expected future costs, not just expenditure to date.</li>
+<li><strong>Risk:</strong> Support industrial project risk management with a register recording each risk’s likelihood, impact, owner, response and review date.</li>
+</ul>
+<p>For example, a late equipment drawing may delay foundation design. The team can assess a mitigation, such as revising the design sequence, and update the completion forecast to reflect its likely effect.</p>
+</section>
+<section class="pseo-section">
+<h2 id="4-coordinate-procurement-and-vendor-interfaces">4. Coordinate procurement and vendor interfaces</h2>
+<p>Procurement should be managed as part of the project schedule, not as an isolated purchasing activity. Identify long-lead equipment early and track the information and site work needed to receive and install it.</p>
+<ul>
+ <li>Record technical approval dates, vendor documents, inspection points, delivery obligations and site readiness requirements.</li>
+ <li>Assign an owner for each vendor follow-up and link procurement milestones to the project schedule. Record outstanding approvals and assess their potential impact on delivery.</li>
+ <li>Define contractual responsibilities and inspection requirements for the specific project, including who accepts equipment and resolves nonconformities.</li>
+</ul>
+<p>For example, a hypothetical long-lead machine may depend on approved vendor drawings before foundations can be finalised. The procurement owner would coordinate drawing approvals, transport arrangements and delivery dates with the team responsible for foundation completion and installation readiness.</p>
+</section>
+<section class="pseo-section">
+<h2 id="5-monitor-construction-quality-and-safety">5. Monitor construction, quality and safety</h2>
+<p>Effective construction monitoring gives owners a clear view of site progress, quality and emerging safety issues. Compare verified physical progress and contractor resources with the agreed plan, and escalate material schedule or quality deviations for action.</p>
+<ul>
+<li>Coordinate engineering queries and work fronts with inspections, test records and corrective actions. See the guide to <a href="/pseo-pages/how-to-improve-coordination-between-engineering-and-construction-teams.html">engineering and construction team coordination</a>.</li>
+<li>Plan task-specific hazard assessments, permits, contractor coordination and emergency arrangements. Verify applicable Indian laws, local requirements and project-specific safety obligations, using relevant official guidance, including that from the Directorate General Factory Advice Service and Labour Institutes.</li>
+</ul>
+<p>For example, an unresolved drawing query for equipment installation may prevent the safe release of a work front. The owner’s team should coordinate clarification, assess the affected work and confirm that relevant safety controls are in place before release.</p>
+</section>
+<section class="pseo-section">
+<h2 id="6-plan-commissioning-and-operational-readiness-before-handover">6. Plan commissioning and operational readiness before handover</h2>
+<p>Plan commissioning and operational readiness around defined systems and handover boundaries. Agree on acceptance criteria, responsible parties and the sequence for pre-commissioning, testing and trial operation before handover.</p>
+
+<p>Mechanical completion confirms that installation work has reached an agreed stage; it does not by itself demonstrate operational readiness. For example, a readiness gate might prevent acceptance of an equipment system until its specified tests and required operating documents are complete.</p>
+
+<p>Track punch-list items, test records, operating procedures, training, spares and handover documents through readiness reviews. Include operations personnel before startup so they can assess whether the system is ready to operate and be maintained. Use the <a href="/pseo-pages/industrial-project-handover-checklist.html">industrial project handover checklist</a> to examine the transition in more detail.</p>
+
+<p>Contact <a href="/">PS Digitech</a> for project management, engineering and operational readiness support.</p>
+</section>
+
+    <section class="pseo-faq">
+      <h2>Frequently Asked Questions</h2>
+      
+      <details class="faq-item">
+        <summary><strong>How can an expansion project reduce disruption to an operating plant?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">Reduce disruption by mapping interfaces with the operating plant and agreeing shutdown windows with operations before work begins. Assess isolation requirements and prepare a recovery plan, with controls tailored to the facility and applicable safety requirements.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><strong>What should happen when project stakeholders cannot agree on a decision?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">When stakeholders cannot agree, the decision owner should record the options, their impacts and the decision deadline, then escalate through the agreed project governance route. The outcome and any follow-up responsibilities should be documented and communicated to the affected teams.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><strong>Which measures help show whether a plant is ready for handover?</strong></summary>
+        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">Plant handover readiness can be assessed by tracking required system tests, closure of critical punch-list items, operator training and handover documents against agreed acceptance criteria. A milestone date alone does not demonstrate readiness.</p></div>
+      </details>
+    </section>
+
+    <section class="pseo-section">
+      <h2>Conclusion</h2>
+      <p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 0.85rem !important;">Successful management of large-scale manufacturing projects depends on connecting governance, engineering, procurement, construction and commissioning through clear responsibilities, integrated schedules and active risk control. PS Digitech supports this approach with project management and Owner’s Engineering services, from feasibility and project oversight through construction monitoring and commissioning coordination, helping stakeholders maintain visibility as projects move towards operational readiness.</p>
+    </section>
+    <section class="pseo-related-pages">
+      <h2>Related pages</h2>
+      <ul style="margin:0;padding-left:1.25rem;">
+        <li style="margin:0 0 0.5rem;line-height:1.5;"><a href="/pseo-pages/project-management-consultancy-for-industrial-projects.html">Project Management Consultancy for Industrial Projects</a></li>
+        <li style="margin:0 0 0.5rem;line-height:1.5;"><a href="/pseo-pages/complete-guide-to-industrial-project-management.html">How Does Industrial Project Management Guide Projects From Feasibility to Operational Readiness?</a></li>
+        <li style="margin:0 0 0.5rem;line-height:1.5;"><a href="/pseo-pages/guide-to-project-planning-and-scheduling-for-epc-projects.html">Guide to Project Planning and Scheduling for EPC Projects</a></li>
+        <li style="margin:0 0 0.5rem;line-height:1.5;"><a href="/pseo-pages/how-to-improve-project-execution-efficiency-in-manufacturing-plants.html">How to Improve Project Execution Efficiency in Manufacturing Plants</a></li>
+      </ul>
+    </section>
+
+    <section class="pseo-cta">
+      <h2>Bring project controls and operational readiness together</h2>
+      <p>Discuss your manufacturing project with PS Digitech, from feasibility and owner oversight to construction monitoring and commissioning coordination.</p>
+      <a class="pseo-cta-button" href="/#enquiry-form">Learn more</a>
+    </section></div></div></div>
+  
+  
+  
+  
+  
+</main>
+<script>document.querySelectorAll('.pseo-toc-nav a[href*="#"]').forEach(function(a){var h=a.getAttribute('href');a.setAttribute('href',location.pathname+location.search+h.slice(h.indexOf('#')));});</script>
+<footer id="footer">
+  <style>
+    #footer {
+      background: var(--canvas, #f7f7f8);
+      color: var(--text-secondary, #4a4f5a);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      border-top: 3px solid var(--brand-accent, #ef0b1a);
+      padding: clamp(3rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem) 0;
+    }
+    #footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    /* Desktop: brand (left) | navigation (center) | contact (right) */
+    #footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "logo    nav contact"
+        "tagline nav contact";
+      column-gap: clamp(2rem, 5vw, 4.5rem);
+      row-gap: 1.25rem;
+      padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    }
+    /* Lets the logo, tagline and contact block sit in their own grid cells */
+    #footer-brand { display: contents; }
+    #footer-top > div:last-child {
+      grid-area: nav;
+      display: flex;
+      justify-content: center;
+    }
+
+    #footer-logo-wrap {
+      grid-area: logo;
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      border-radius: 4px;
+    }
+    #footer-logo-wrap img {
+      height: 36px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      display: block;
+    }
+    #footer-tagline {
+      grid-area: tagline;
+      margin: 0;
+      max-width: 36ch;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--text-secondary, #4a4f5a);
+    }
+
+    #footer-contact-label,
+    #footer-nav-label {
+      position: relative;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.75rem;
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent-2, #172033);
+    }
+    #footer-contact-label::after,
+    #footer-nav-label::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 24px;
+      height: 2px;
+      background: var(--brand-accent, #ef0b1a);
+    }
+    /* Accent underline follows each column's alignment */
+    #footer-nav-label::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    #footer-contact-label::after {
+      left: auto;
+      right: 0;
+    }
+
+    #footer-contact {
+      grid-area: contact;
+      justify-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+    #footer-contact a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--brand-accent-2, #172033);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      transition: color 0.2s ease;
+    }
+    #footer-contact a svg {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      color: var(--brand-accent, #ef0b1a);
+    }
+    #footer-contact a:hover { color: var(--brand-accent, #ef0b1a); }
+
+    #footer-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      
+    }
+    #footer-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      justify-items: center;
+      gap: 0.75rem 2rem;
+    }
+    #footer-nav a {
+      font-size: 0.9375rem;
+      color: var(--brand-accent-2, #172033);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    #footer-nav a:hover { color: var(--brand-accent, #ef0b1a); }
+
+    #footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border, #e2e4e8);
+    }
+    #footer-copy {
+      margin: 0;
+      max-width: none;
+      font-size: 0.8125rem;
+      color: var(--text-secondary, #4a4f5a);
+    }
+    #footer-copy span {
+      font-weight: 600;
+      color: #c8000f;
+    }
+    #footer-enquire {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 1.5rem;
+      background: var(--brand-accent, #ef0b1a);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius, 6px);
+      transition: background 0.2s ease;
+    }
+    #footer-enquire:hover { background: #c8000f; }
+    #footer a:focus-visible {
+      outline: 2px solid var(--brand-accent, #ef0b1a);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* Tablet: brand left + contact right, navigation centered below */
+    @media (max-width: 960px) {
+      #footer-top {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+          "logo    contact"
+          "tagline contact"
+          "nav     nav";
+      }
+      #footer-top > div:last-child { margin-top: 1.5rem; }
+    }
+
+    /* Mobile: single centered column */
+    @media (max-width: 600px) {
+      #footer-top {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas: "logo" "tagline" "nav" "contact";
+        row-gap: 1.25rem;
+        text-align: center;
+      }
+      #footer-logo-wrap { justify-self: center; }
+      #footer-tagline { justify-self: center; }
+      #footer-contact {
+        justify-self: center;
+        align-items: center;
+        text-align: center;
+        margin-top: 1.25rem;
+      }
+      #footer-contact-label::after {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+      }
+      #footer-top > div:last-child { margin-top: 1.25rem; }
+      #footer-nav ul { gap: 0.85rem 1.25rem; }
+      #footer-bottom {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      #footer-enquire { width: 100%; }
+    }
+  </style>
+
+  <div id="footer-inner">
+    <div id="footer-top">
+
+      <div id="footer-brand">
+        <a id="footer-logo-wrap" href="/" aria-label="PS DigiTech — Home">
+          <img src="assets/psd-logo-transparent.webp" alt="PS DigiTech" width="160" height="36">
+        </a>
+        <p id="footer-tagline">
+          Integrated project management and digital controls for construction lenders and developers — turning complexity into clarity.
+        </p>
+
+        <div id="footer-contact">
+          <p id="footer-contact-label">Get in touch</p>
+          <a href="mailto:ankit.h@digitech-hr.net" aria-label="Email PS DigiTech">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M1 3.5A1.5 1.5 0 012.5 2h11A1.5 1.5 0 0115 3.5v9A1.5 1.5 0 0113.5 14h-11A1.5 1.5 0 011 12.5v-9z" stroke="currentColor" stroke-width="1.25"></path>
+              <path d="M1.5 3.5l6.5 5 6.5-5" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"></path>
+            </svg>
+            ankit.h@digitech-hr.net
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div id="footer-nav">
+          <p id="footer-nav-label">Navigation</p>
+          <ul role="list">
+            <li><a href="#problem-statement">The Challenge</a></li>
+            <li><a href="#integrated-approach">Our Approach</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#digital-project-controls">Digital Controls</a></li>
+            <li><a href="#differentiators">Why PSD</a></li>
+            <li><a href="#target-audiences">Who We Serve</a></li>
+            <li><a href="#lenders-engineering">Lender's Engineering</a></li>
+            <li><a href="#enquiry-form">Enquire</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="footer-bottom">
+      <p id="footer-copy">
+        © 2026 <span>PS DigiTech.</span> All rights reserved.
+      </p>
+      <a id="footer-enquire" href="#enquiry-form">Start a Conversation</a>
+    </div>
+  </div>
+
+  
+</footer>
+</body>
+</html>
