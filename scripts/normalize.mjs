@@ -15,6 +15,8 @@ export function normalize(slug, html) {
     const rest = c.split(/\s+/).filter((x) => x && !['psd-expo-lock', 'js', 'js-reveal'].includes(x)).join(' ');
     return rest ? ` class=${q}${rest}${q}` : '';
   }));
+  // Styles of the Cement Expo pop-up, which was removed from the homepage in December 2026.
+  html = html.replace(/<style>(?:\s*[^{}<]*psd-expo-[^{}<]*\{[^{}]*\})+\s*<\/style>\n?/g, '');
   if (GA && !html.includes(L.GA_ID)) html = html.replace(/<\/head>/i, () => `${GA}\n</head>`);
   html = L.syncPartials(html, P);
 
@@ -23,6 +25,8 @@ export function normalize(slug, html) {
   let m = s.main;
   m = m.replace(/href="#enquiry-form"/g, 'href="/#enquiry-form"');
   m = m.replace(/<a class="pseo-floating-cta[^"]*"[\s\S]*?<\/a>\s*/g, ''); // the WhatsApp button is the only floating button
+  // The "On this page" list numbers itself, so a number typed in the heading would show twice ("2. 1. Start").
+  m = m.replace(/<nav class="pseo-toc-nav"[\s\S]*?<\/nav>/, (t) => t.replace(/(<li>\s*<a [^>]*>)\s*\d+[.)]\s+/g, '$1'));
   if (/class="[^"]*pseo-(resource-cta|cta-card|cta-interactive)/.test(m)) L.warn(`${slug}: has an extra CTA box, please remove it by hand`);
 
   let g = L.parseGuide(slug, s.before + m + s.after);

@@ -49,7 +49,10 @@ const norm = new Map([...vec].map(([s, w]) => [s, Math.sqrt([...w].reduce((t, [k
 const sim = (a, b) => { let t = 0; for (const [k, v] of vec.get(a)) if (vec.get(b).has(k)) t += v * vec.get(b).get(k) * idf(k) ** 2; return t / norm.get(a) / norm.get(b); };
 const inText = new Map(guides.map((g) => [g.slug, new Set([...g.main.replace(REL_RE, '').matchAll(/href="(?:https:\/\/digitech-hr\.net)?\/pseo-pages\/([a-z0-9-]+)\.html/g)].map((x) => x[1]).filter((s) => s !== g.slug && bySlug.has(s)))]));
 const rel = new Map();
-for (const { slug: a } of guides) {
+for (const { slug: a, main } of guides) {
+  // Keep the links a guide already has, so that a small wording change does not reshuffle the whole site.
+  const kept = [...new Set([...(main.match(REL_RE)?.[0] || '').matchAll(/\/pseo-pages\/([a-z0-9-]+)\.html/g)].map((x) => x[1]))].filter((s) => s !== a && bySlug.has(s));
+  if (kept.length === RELATED) { rel.set(a, kept); continue; }
   rel.set(a, guides.map((g) => g.slug).filter((b) => b !== a)
     .map((b) => [b, sim(a, b) * (inText.get(a).has(b) ? 0.5 : 1)])
     .sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).slice(0, RELATED).map((x) => x[0]));
