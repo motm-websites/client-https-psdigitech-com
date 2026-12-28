@@ -1157,7 +1157,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
           </div>
         </li>
         <li class="nav-item"><a class="nav-link" href="/#target-audiences">Sectors</a></li>
-        <li class="nav-item"><a class="nav-link" href="/#digital-project-controls">Digital PMO</a></li>
+        <li class="nav-item"><a class="nav-link" href="/digital-pmo/" data-also="digital-project-controls">Digital PMO</a></li>
         <li class="nav-item"><a class="nav-link" href="/#integrated-approach">Our Approach</a></li>
         <li class="nav-item"><a class="nav-link" href="/pseo-pages/">Guides</a></li>
         <li class="nav-item"><a class="nav-link" href="/#enquiry-form">Contact</a></li>
@@ -1263,6 +1263,10 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
           var guidesLink = nav.querySelector('.nav-list a[href="/pseo-pages/"]');
           setActive(guidesLink);
           if (/\/pseo-pages\/(index\.html)?$/.test(location.pathname)) guidesLink.setAttribute('aria-current', 'page');
+        } else if (location.pathname.indexOf('/digital-pmo/') === 0) {
+          var pmoLink = nav.querySelector('.nav-list a[href="/digital-pmo/"]');
+          setActive(pmoLink);
+          pmoLink.setAttribute('aria-current', 'page');
         } else if ('IntersectionObserver' in window) {
           var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
@@ -1354,7 +1358,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
 
 <p>Define decision rights before drawing an organization chart. Set which approvals, baselines, risk escalation, procurement governance and change decisions sit centrally, and which remain with projects or business units.</p>
 
-<p>A practical test is simple: if leaders cannot reconcile schedule, cost, risk and procurement status across projects, stronger common project controls are likely needed. A Digital PMO can support this through shared dashboards, exception reporting and risk registers.</p>
+<p>A practical test is simple: if leaders cannot reconcile schedule, cost, risk and procurement status across projects, stronger common project controls are likely needed. A Digital PMO can support this through shared dashboards, exception reporting and risk registers. You can also read <a href="/digital-pmo/">how PS Digitech sets up a Digital PMO</a> for project owners.</p>
 
 <p>A useful verifiable industrial-expansion case would examine shared EPC vendors, linked commissioning milestones and multiple sites, then show why central portfolio controls combined with local delivery accountability were selected. <a href="/">PS Digitech's project delivery approach</a> connects these governance choices with execution visibility.</p>
 </section>
@@ -1466,7 +1470,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
           <li><a href="/#differentiators">Why PSD</a></li>
           <li><a href="/#integrated-approach">Our Approach</a></li>
           <li><a href="/#target-audiences">Who We Serve</a></li>
-          <li><a href="/#digital-project-controls">Digital PMO</a></li>
+          <li><a href="/digital-pmo/">Digital PMO</a></li>
           <li><a href="/#enquiry-form">Contact</a></li>
         </ul>
       </nav>

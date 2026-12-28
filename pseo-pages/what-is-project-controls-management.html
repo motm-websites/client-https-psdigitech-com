@@ -1157,7 +1157,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
           </div>
         </li>
         <li class="nav-item"><a class="nav-link" href="/#target-audiences">Sectors</a></li>
-        <li class="nav-item"><a class="nav-link" href="/#digital-project-controls">Digital PMO</a></li>
+        <li class="nav-item"><a class="nav-link" href="/digital-pmo/" data-also="digital-project-controls">Digital PMO</a></li>
         <li class="nav-item"><a class="nav-link" href="/#integrated-approach">Our Approach</a></li>
         <li class="nav-item"><a class="nav-link" href="/pseo-pages/">Guides</a></li>
         <li class="nav-item"><a class="nav-link" href="/#enquiry-form">Contact</a></li>
@@ -1263,6 +1263,10 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
           var guidesLink = nav.querySelector('.nav-list a[href="/pseo-pages/"]');
           setActive(guidesLink);
           if (/\/pseo-pages\/(index\.html)?$/.test(location.pathname)) guidesLink.setAttribute('aria-current', 'page');
+        } else if (location.pathname.indexOf('/digital-pmo/') === 0) {
+          var pmoLink = nav.querySelector('.nav-list a[href="/digital-pmo/"]');
+          setActive(pmoLink);
+          pmoLink.setAttribute('aria-current', 'page');
         } else if ('IntersectionObserver' in window) {
           var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
@@ -1287,7 +1291,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
 
 <p>It is especially important on industrial projects with multiple contractors, engineering interfaces, procurement dependencies and construction milestones. Controls record what has happened, then forecast what is likely to happen if no action is taken.</p>
 
-<p>Digital project controls connect dashboards, exception reporting, procurement tracking, risk registers and critical-path monitoring in a single management view.</p>
+<p>Digital project controls connect dashboards, exception reporting, procurement tracking, risk registers and critical-path monitoring in a single management view. PS Digitech runs these controls for project owners through its <a href="/digital-pmo/">Digital PMO</a>.</p>
 
 <p><em>Hypothetical industrial-project scenario:</em> a delayed long-lead equipment delivery can disrupt installation sequencing, push forecast completion and increase cost exposure. A project control tower highlights that dependency early, enabling teams to assess alternatives and act before the impact becomes harder to recover.</p>
 <p>This guide explains project controls as a whole; for the line between controls and the schedule, see <a href="/pseo-pages/project-controls-vs-project-planning-and-scheduling.html">project controls vs planning and scheduling</a>.</p>
@@ -1444,7 +1448,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
           <li><a href="/#differentiators">Why PSD</a></li>
           <li><a href="/#integrated-approach">Our Approach</a></li>
           <li><a href="/#target-audiences">Who We Serve</a></li>
-          <li><a href="/#digital-project-controls">Digital PMO</a></li>
+          <li><a href="/digital-pmo/">Digital PMO</a></li>
           <li><a href="/#enquiry-form">Contact</a></li>
         </ul>
       </nav>

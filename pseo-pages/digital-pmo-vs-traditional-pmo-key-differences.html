@@ -1157,7 +1157,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
           </div>
         </li>
         <li class="nav-item"><a class="nav-link" href="/#target-audiences">Sectors</a></li>
-        <li class="nav-item"><a class="nav-link" href="/#digital-project-controls">Digital PMO</a></li>
+        <li class="nav-item"><a class="nav-link" href="/digital-pmo/" data-also="digital-project-controls">Digital PMO</a></li>
         <li class="nav-item"><a class="nav-link" href="/#integrated-approach">Our Approach</a></li>
         <li class="nav-item"><a class="nav-link" href="/pseo-pages/">Guides</a></li>
         <li class="nav-item"><a class="nav-link" href="/#enquiry-form">Contact</a></li>
@@ -1263,6 +1263,10 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
           var guidesLink = nav.querySelector('.nav-list a[href="/pseo-pages/"]');
           setActive(guidesLink);
           if (/\/pseo-pages\/(index\.html)?$/.test(location.pathname)) guidesLink.setAttribute('aria-current', 'page');
+        } else if (location.pathname.indexOf('/digital-pmo/') === 0) {
+          var pmoLink = nav.querySelector('.nav-list a[href="/digital-pmo/"]');
+          setActive(pmoLink);
+          pmoLink.setAttribute('aria-current', 'page');
         } else if ('IntersectionObserver' in window) {
           var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
@@ -1391,7 +1395,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
 <section class="pseo-section">
 <h2 id="how-can-ps-digitech-support-digital-project-controls">How can PS Digitech support digital project controls?</h2>
 <p><a href="/">PS Digitech</a> supports industrial and infrastructure projects in India with Digital PMO and Project Controls. Its capabilities include dashboards, exception reporting, critical-path monitoring, procurement tracking and risk registers, helping stakeholders understand project status and identify issues requiring attention.</p>
-<p>Depending on the project’s needs and agreed scope, these digital project controls can connect with broader project management and Owner’s Engineering support. This brings reporting, responsibilities and oversight into a coordinated framework across project delivery.</p>
+<p>Depending on the project’s needs and agreed scope, these digital project controls can connect with broader project management and Owner’s Engineering support. This brings reporting, responsibilities and oversight into a coordinated framework across project delivery. The <a href="/digital-pmo/">Digital PMO service page</a> explains how the office is set up and run.</p>
 <p>Discuss your project reporting and governance requirements with PS Digitech.</p>
 </section>
 
@@ -1478,7 +1482,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
           <li><a href="/#differentiators">Why PSD</a></li>
           <li><a href="/#integrated-approach">Our Approach</a></li>
           <li><a href="/#target-audiences">Who We Serve</a></li>
-          <li><a href="/#digital-project-controls">Digital PMO</a></li>
+          <li><a href="/digital-pmo/">Digital PMO</a></li>
           <li><a href="/#enquiry-form">Contact</a></li>
         </ul>
       </nav>

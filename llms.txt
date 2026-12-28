@@ -13,6 +13,7 @@
 - [Lender's Independent Engineering](https://digitech-hr.net/#lenders-engineering)
 - [Testing, Commissioning & Operational Readiness](https://digitech-hr.net/#services)
 - [Digital PMO & Project Controls](https://digitech-hr.net/#digital-project-controls)
+- [Digital PMO](https://digitech-hr.net/digital-pmo/): PSD sets up and runs a Digital PMO for project owners: one control hub for schedule, cost, change and risk, with clear reporting from site to board.
 - Project audit, technical audit, quality management and safety management
 
 ## Contact

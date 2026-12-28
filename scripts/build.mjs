@@ -1,6 +1,7 @@
 // Builds everything that depends on the full list of guides: related links, the guides page,
 // the homepage guides block, both sitemaps and llms.txt. Dates come from the pages, never from git.
 // Run: node scripts/build.mjs   (idempotent)
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import * as L from './lib.mjs';
 
@@ -174,6 +175,17 @@ ${styles}
 `;
 L.writeIfChanged(join(L.DIR, 'index.html'), L.syncPartials(page, P));
 
+// ── /digital-pmo/ (a service page, not a guide) ──
+// The text is edited by hand in digital-pmo/index.html. This only refreshes the shared header, footer and site styles.
+// Change `modified` when the content of the page changes.
+const PMO = { file: L.at('digital-pmo/index.html'), url: `${L.ORIGIN}/digital-pmo/`, modified: '2026-12-28' };
+if (existsSync(PMO.file)) {
+  const pmo = L.read(PMO.file).replace(/<!-- site-styles:start[\s\S]*?<!-- site-styles:end -->/, () => `<!-- site-styles:start — copied from the homepage by scripts/build.mjs -->\n${styles}\n<!-- site-styles:end -->`);
+  if (!pmo.includes('site-styles:start')) L.warn('digital-pmo/index.html: the site-styles markers are missing, so its styles are not kept in step with the homepage');
+  if (!pmo.includes(L.GA_ID)) L.warn('digital-pmo/index.html: no GA4 tag');
+  L.writeIfChanged(PMO.file, L.syncPartials(pmo, P));
+} else L.warn('digital-pmo/index.html does NOT exist, but the header, footer, sitemap.xml and llms.txt link to it');
+
 // ── sitemaps ──
 const xml = (rows) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -181,7 +193,7 @@ ${rows.map(([loc, mod]) => `    <url>\n        <loc>${L.esc(loc)}</loc>${mod ? `
 </urlset>
 `;
 L.writeIfChanged(L.at('pseo-sitemap.xml'), xml([[GU, lastChange], ...guides.map((g) => [L.ORIGIN + L.guidePath(g.slug), L.day(g.modified)])]));
-L.writeIfChanged(L.at('sitemap.xml'), xml([[`${L.ORIGIN}/`, lastChange]]));
+L.writeIfChanged(L.at('sitemap.xml'), xml([[`${L.ORIGIN}/`, lastChange], [PMO.url, PMO.modified]]));
 
 // ── llms.txt ──
 const SERVICES = [['Owner\'s Engineering & Project Management Consultancy'], ['Project Transformation'], ['Feasibility, DPR & Financial Assessment'], ['Concept, Basic & Detailed Engineering'],
@@ -194,6 +206,7 @@ L.writeIfChanged(L.at('llms.txt'), `# ${L.SITE_NAME}
 ## Services
 
 ${SERVICES.map(([n, id]) => `- [${n}](${L.ORIGIN}/#${id || 'services'})`).join('\n')}
+- [Digital PMO](${PMO.url}): PSD sets up and runs a Digital PMO for project owners: one control hub for schedule, cost, change and risk, with clear reporting from site to board.
 - Project audit, technical audit, quality management and safety management
 
 ## Contact

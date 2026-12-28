@@ -1157,7 +1157,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
           </div>
         </li>
         <li class="nav-item"><a class="nav-link" href="/#target-audiences">Sectors</a></li>
-        <li class="nav-item"><a class="nav-link" href="/#digital-project-controls">Digital PMO</a></li>
+        <li class="nav-item"><a class="nav-link" href="/digital-pmo/" data-also="digital-project-controls">Digital PMO</a></li>
         <li class="nav-item"><a class="nav-link" href="/#integrated-approach">Our Approach</a></li>
         <li class="nav-item"><a class="nav-link" href="/pseo-pages/">Guides</a></li>
         <li class="nav-item"><a class="nav-link" href="/#enquiry-form">Contact</a></li>
@@ -1263,6 +1263,10 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
           var guidesLink = nav.querySelector('.nav-list a[href="/pseo-pages/"]');
           setActive(guidesLink);
           if (/\/pseo-pages\/(index\.html)?$/.test(location.pathname)) guidesLink.setAttribute('aria-current', 'page');
+        } else if (location.pathname.indexOf('/digital-pmo/') === 0) {
+          var pmoLink = nav.querySelector('.nav-list a[href="/digital-pmo/"]');
+          setActive(pmoLink);
+          pmoLink.setAttribute('aria-current', 'page');
         } else if ('IntersectionObserver' in window) {
           var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
@@ -1326,7 +1330,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
  <tr><td>Quality, safety, risk, commissioning</td><td>Are readiness issues controlled?</td><td>Discipline leads</td><td>Routine</td><td>Critical exposure</td></tr>
  </tbody>
 </table>
-<p>Reliable data, clear ownership and disciplined reporting cadence matter as much as the dashboard itself.</p>
+<p>Reliable data, clear ownership and disciplined reporting cadence matter as much as the dashboard itself. To see how these controls work together in a real service, read about <a href="/digital-pmo/">PS Digitech's Digital PMO</a>.</p>
 </section>
 <section class="pseo-section">
 <h3 id="schedule-and-critical-path-visibility">Schedule and Critical-Path Visibility</h3>
@@ -1489,7 +1493,7 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
           <li><a href="/#differentiators">Why PSD</a></li>
           <li><a href="/#integrated-approach">Our Approach</a></li>
           <li><a href="/#target-audiences">Who We Serve</a></li>
-          <li><a href="/#digital-project-controls">Digital PMO</a></li>
+          <li><a href="/digital-pmo/">Digital PMO</a></li>
           <li><a href="/#enquiry-form">Contact</a></li>
         </ul>
       </nav>
