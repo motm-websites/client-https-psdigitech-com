@@ -152,13 +152,14 @@ ${L.gaSnippet()}
 <nav id="nav"></nav>
 <main id="main" class="psd-page psd-own-cta">
 <header class="psd-hero psd-hero--guides">
-  <div class="psd-wrap psd-hero__grid">
-    <div>
+  <div class="psd-hero__photo"><img src="/assets/photo-equipment-installation.webp" srcset="/assets/photo-equipment-installation-800.webp 800w, /assets/photo-equipment-installation.webp 1448w" sizes="(max-width: 1179px) 100vw, max(62vw, 900px)" width="1448" height="1086" alt="Crane lifting equipment onto a blue steel structure at a plant under construction" fetchpriority="high"></div>
+  <div class="psd-wrap">
+    <div class="psd-hero__text">
       <nav class="psd-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Guides</span></nav>
       <h1>Project Management and Engineering Guides</h1>
       <p class="psd-lead">Practical guides for plant owners, project owners and lenders in India. They cover feasibility reports, owner's engineering, EPC monitoring, project controls, audits and commissioning.</p>
+      <p class="psd-search" hidden><label for="guide-search">Search the guides</label><input type="search" id="guide-search" placeholder="For example: DPR, owner's engineer, cement" autocomplete="off"></p>
     </div>
-    <p class="psd-search" hidden><label for="guide-search">Search the guides</label><input type="search" id="guide-search" placeholder="For example: DPR, owner's engineer, cement" autocomplete="off"></p>
   </div>
 </header>
 <div class="psd-sec">
