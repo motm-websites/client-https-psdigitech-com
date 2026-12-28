@@ -2,6 +2,10 @@
 
 > PS Digitech Guides is the guide site of PS Digitech, a project management and engineering consultancy in India for industrial and infrastructure projects. The guides are written for plant owners, project owners, banks and lenders.
 
+## Company
+
+- [About PSD](https://digitech-hr.net/about-us/): PSD is a project management and engineering company established in 2007. See our journey, our philosophy, what we offer and our leadership team.
+
 ## Services
 
 - [Owner's Engineering & Project Management Consultancy](https://digitech-hr.net/#services)

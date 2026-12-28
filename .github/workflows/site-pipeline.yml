@@ -8,6 +8,7 @@ on:
     paths:
       - 'pseo-pages/**'
       - 'digital-pmo/**'
+      - 'about-us/**'
       - 'partials/**'
       - 'assets/**'
       - 'index.html'

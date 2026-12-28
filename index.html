@@ -24,7 +24,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://digitech-hr.net/#organization","name":"PS Digitech","alternateName":"PS Digitech Guides","url":"https://digitech-hr.net/","logo":"https://digitech-hr.net/assets/psd-logo-transparent.png","sameAs":["https://www.linkedin.com/company/psdigitech-hr/"]},{"@type":"WebSite","@id":"https://digitech-hr.net/#website","name":"PS Digitech Guides","url":"https://digitech-hr.net/","publisher":{"@id":"https://digitech-hr.net/#organization"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://digitech-hr.net/#organization","name":"PS Digitech","alternateName":"PS Digitech Guides","url":"https://digitech-hr.net/","foundingDate":"2007","logo":"https://digitech-hr.net/assets/psd-logo-transparent.png","sameAs":["https://www.linkedin.com/company/psdigitech-hr/"]},{"@type":"WebSite","@id":"https://digitech-hr.net/#website","name":"PS Digitech Guides","url":"https://digitech-hr.net/","publisher":{"@id":"https://digitech-hr.net/#organization"}}]}</script>
   <meta name="theme-color" content="#172033">
 
   <meta name="keywords" content="project management consultancy in India,owner's engineering services
@@ -985,8 +985,8 @@
   </style>
 <style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
 <!-- lpb-head:start — edit partials/head.html, not this block -->
-<link rel="stylesheet" href="/assets/site.css?v=2">
-<script defer src="/assets/site.js?v=2"></script>
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<script defer src="/assets/site.js?v=3"></script>
 <!-- lpb-head:end -->
 </head>
 <body class="psd-home">
@@ -1001,7 +1001,7 @@
     <div class="nav-menu" id="nav-menu">
       <ul class="nav-list" role="list">
         <li class="nav-item"><a class="nav-link is-active" href="/#hero" aria-current="location">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="/#differentiators">About PSD</a></li>
+        <li class="nav-item"><a class="nav-link" href="/about-us/" data-also="differentiators">About PSD</a></li>
         <li class="nav-item has-dropdown">
           <div class="nav-split">
             <a class="nav-link" href="/#services" data-also="lenders-engineering">Services</a>
@@ -1130,10 +1130,10 @@
           var guidesLink = nav.querySelector('.nav-list a[href="/pseo-pages/"]');
           setActive(guidesLink);
           if (/\/pseo-pages\/(index\.html)?$/.test(location.pathname)) guidesLink.setAttribute('aria-current', 'page');
-        } else if (location.pathname.indexOf('/digital-pmo/') === 0) {
-          var pmoLink = nav.querySelector('.nav-list a[href="/digital-pmo/"]');
-          setActive(pmoLink);
-          pmoLink.setAttribute('aria-current', 'page');
+        } else if (/^\/(digital-pmo|about-us)\//.test(location.pathname)) {
+          var pageLink = nav.querySelector('.nav-list a[href="/' + location.pathname.split('/')[1] + '/"]');
+          setActive(pageLink);
+          pageLink.setAttribute('aria-current', 'page');
         } else if ('IntersectionObserver' in window) {
           var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
@@ -1529,7 +1529,7 @@
               <a href="#enquiry-form" class="btn btn--primary">Discuss Lender’s Independent Engineering</a>
             </div>
           </div>
-          <div class="split-image-col reveal reveal-delay-1" style="border-radius:12px;overflow:hidden;min-height:420px;">
+          <div class="split-image-col reveal reveal-delay-1" style="border-radius:var(--radius-lg);overflow:hidden;min-height:420px;">
             <img src="assets/lenders%20independent%20image.webp" srcset="assets/lenders-independent-image-800.webp 800w, assets/lenders%20independent%20image.webp 1100w" sizes="(max-width: 768px) 100vw, 50vw" width="1100" height="825" alt="Construction crew placing concrete over steel reinforcement on a project site" loading="lazy">
           </div>
         </div>
@@ -1829,6 +1829,7 @@
       <nav aria-label="Company">
         <p class="psd-footer__head">Company</p>
         <ul>
+          <li><a href="/about-us/">About PSD</a></li>
           <li><a href="/#differentiators">Why PSD</a></li>
           <li><a href="/#integrated-approach">Our Approach</a></li>
           <li><a href="/#target-audiences">Who We Serve</a></li>
