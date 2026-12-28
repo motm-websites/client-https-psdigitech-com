@@ -16,14 +16,20 @@ export function normalize(slug, html) {
     return rest ? ` class=${q}${rest}${q}` : '';
   }));
   html = html.replace(/<body class="psd-home">/, '<body>'); // homepage only: it hides the call to action in the footer
-  // Styles of the Cement Expo pop-up, which was removed from the homepage in December 2026.
-  html = html.replace(/<style>(?:\s*[^{}<]*psd-expo-[^{}<]*\{[^{}]*\})+\s*<\/style>\n?/g, '');
+  // Every guide gets its whole design from assets/site.css. The publisher copies the homepage styles and its own
+  // styles into each guide, and they differ from guide to guide: remove them.
+  html = html.replace(/<style\b[^>]*>[\s\S]*?<\/style>\s*/gi, '');
   if (GA && !html.includes(L.GA_ID)) html = html.replace(/<\/head>/i, () => `${GA}\n</head>`);
   html = L.syncPartials(html, P);
 
   const s = L.splitMain(html);
   if (!s) { L.warn(`${slug}: no guide content found, left as it is`); return html; }
   let m = s.main;
+  // "psd-page" switches the shared design on, "psd-own-cta" hides the second call to action in the footer.
+  m = m.replace(/^<main class="([^"]*)"/, (_, c) => `<main class="${[...new Set([...c.split(/\s+/), 'psd-page', 'psd-own-cta'])].join(' ')}"`);
+  m = m.replace(/(<(?:p|li|ul|ol|h[1-6]|div|section|table|t[hdr]|strong|span|a)\b[^>]*?)\s+style="[^"]*"/g, '$1');
+  // Wide tables scroll inside their own box.
+  m = m.replace(/(<div class="psd-table"[^>]*>\s*)?(<table\b[\s\S]*?<\/table>)/g, (t, box, table) => (box ? t : `<div class="psd-table" role="region" aria-label="Table" tabindex="0">${table}</div>`));
   m = m.replace(/href="#enquiry-form"/g, 'href="/#enquiry-form"');
   m = m.replace(/<a class="pseo-floating-cta[^"]*"[\s\S]*?<\/a>\s*/g, ''); // the WhatsApp button is the only floating button
   // The "On this page" list numbers itself, so a number typed in the heading would show twice ("2. 1. Start").
