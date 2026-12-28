@@ -9,17 +9,6 @@
     if (a && typeof window.gtag === 'function') window.gtag('event', 'whatsapp_click', { page_path: location.pathname });
   });
 
-  // The floating button steps aside while the form, a guide's CTA or the footer bar is on screen
-  var fab = document.getElementById('wa-float');
-  if (fab && 'IntersectionObserver' in window) {
-    var visible = new Set();
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (x) { visible[x.isIntersecting ? 'add' : 'delete'](x.target); });
-      fab.classList.toggle('is-hidden', visible.size > 0);
-    });
-    document.querySelectorAll('#psd-contact-form, .pseo-cta, .psd-band, #footer-bottom').forEach(function (el) { io.observe(el); });
-  }
-
   // Search on the guides page. Without JavaScript the full list stays visible.
   var box = document.getElementById('guide-search'), list = document.getElementById('guide-list'), count = document.getElementById('guide-count');
   if (box && list && count) {

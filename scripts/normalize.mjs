@@ -15,6 +15,7 @@ export function normalize(slug, html) {
     const rest = c.split(/\s+/).filter((x) => x && !['psd-expo-lock', 'js', 'js-reveal'].includes(x)).join(' ');
     return rest ? ` class=${q}${rest}${q}` : '';
   }));
+  html = html.replace(/<body class="psd-home">/, '<body>'); // homepage only: it hides the call to action in the footer
   // Styles of the Cement Expo pop-up, which was removed from the homepage in December 2026.
   html = html.replace(/<style>(?:\s*[^{}<]*psd-expo-[^{}<]*\{[^{}]*\})+\s*<\/style>\n?/g, '');
   if (GA && !html.includes(L.GA_ID)) html = html.replace(/<\/head>/i, () => `${GA}\n</head>`);

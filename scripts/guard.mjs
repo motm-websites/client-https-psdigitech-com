@@ -84,6 +84,8 @@ for (const { slug, g } of all) {
   if (/<td[^>]*>\s*(?:&nbsp;)?\s*<\/td>/.test(g.main)) say('empty table cell');
   if (/href="tel:/i.test(g.html) || /(?:\+91[\s-]?|\b0)?\b[6-9]\d{4}[\s-]?\d{5}\b/.test(text)) say('phone number');
   if (/\b(PIN|Pincode|Pin code)\b[\s:-]*\d{3}\s?\d{3}|\b(Plot No|Registered office|Head office)\b/i.test(text)) say('looks like an address');
+  const mail = L.decode(g.html).match(/mailto:|[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.(?!(?:png|jpe?g|webp|svg|gif|css|js)\b)[a-z]{2,}/i);
+  if (mail) say(`EMAIL ADDRESS OR MAILTO LINK "${mail[0]}". The site shows only the enquiry form and WhatsApp, please remove it`);
   if (/(?:\/\/|\bwww\.|@)psdigitech\.com/i.test(g.html)) say('link to psdigitech.com');
 }
 for (const p of baseFiles) if (!existsSync(L.at(p)) && !hurt.has(p)) L.warn(`${p} was removed`);

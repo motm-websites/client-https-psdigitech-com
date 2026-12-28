@@ -43,3 +43,42 @@
 
 @media (max-width: 960px) { .psd-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .psd-cards, .psd-popular { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Footer and floating WhatsApp button (markup: partials/footer.html) ── */
+.psd-footer{background:#141c30;color:#c3cad8;font-size:15px;line-height:1.6;text-align:left}
+.psd-footer *{box-sizing:border-box}
+.psd-footer :where(p){color:inherit;font-size:inherit;line-height:inherit;max-width:none} /* undo the page-wide p rule */
+.psd-footer p{margin:0}
+.psd-footer a{color:inherit;text-decoration:none}
+.psd-footer a:hover{color:#fff;text-decoration:underline}
+.psd-footer a:focus-visible,.psd-wa:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.psd-footer__inner{max-width:1200px;margin:0 auto;padding:0 24px}
+.psd-footer__cta{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:36px 0;border-bottom:1px solid #2b3550}
+.psd-home .psd-footer__cta{display:none} /* the homepage has its own large call to action just above */
+.psd-footer__cta-title{color:#fff;font-family:"Space Grotesk",Inter,sans-serif;font-size:24px;font-weight:700;line-height:1.3}
+.psd-footer a.psd-footer__btn{flex:none;background:#d90b1a;color:#fff;font-weight:600;padding:13px 24px;border-radius:6px}
+.psd-footer a.psd-footer__btn:hover{background:#b50915;text-decoration:none}
+.psd-footer__grid{display:grid;grid-template-columns:1.5fr 1.3fr .9fr 1.3fr;gap:40px;padding:48px 0 44px}
+.psd-footer__brand img{display:block;height:36px;width:auto;margin-bottom:18px}
+.psd-footer__brand p{max-width:290px}
+.psd-footer__social{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-weight:500}
+.psd-footer__social svg{width:20px;height:20px;flex:none}
+.psd-footer .psd-footer__head{color:#fff;font-size:15px;font-weight:600;margin-bottom:12px}
+.psd-footer ul{list-style:none;margin:0;padding:0}
+.psd-footer li a{display:inline-block;padding:5px 0}
+.psd-footer__bottom{display:flex;flex-wrap:wrap;gap:6px 28px;padding:22px 170px 26px 0;border-top:1px solid #2b3550;font-size:13.5px}
+.psd-wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:900;display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 20px 0 16px;border-radius:26px;background:#0b7a48;color:#fff;font:600 15px/1 Inter,sans-serif;text-decoration:none;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 6px 18px rgba(0,0,0,.3)}
+.psd-wa:hover{background:#086138;color:#fff}
+.psd-wa svg{width:26px;height:26px;flex:none}
+@media (max-width:960px){.psd-footer__grid{grid-template-columns:1fr 1fr;gap:36px 28px}}
+@media (max-width:600px){
+.psd-footer__cta{flex-direction:column;align-items:flex-start;gap:18px}
+.psd-footer a.psd-footer__btn{width:100%;text-align:center}
+.psd-footer__brand{grid-column:1/-1}
+.psd-footer__grid{gap:32px 20px;padding:36px 0}
+.psd-footer li a{padding:7px 0}
+.psd-footer__bottom{flex-direction:column;padding:20px 0 92px}
+.psd-wa{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:54px;height:54px;padding:0;justify-content:center;border-radius:50%}
+.psd-wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media print{.psd-wa{display:none}}

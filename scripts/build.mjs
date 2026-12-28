@@ -200,7 +200,6 @@ ${SERVICES.map(([n, id]) => `- [${n}](${L.ORIGIN}/#${id || 'services'})`).join('
 
 - [Enquiry form](${L.ORIGIN}/#enquiry-form)
 - [WhatsApp](${L.waLink('Hello, I have a project requirement.')})
-- [Email](mailto:${L.EMAIL}): ${L.EMAIL}
 
 ## Guides
 

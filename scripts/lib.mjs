@@ -9,7 +9,6 @@ export const TITLE_SUFFIX = ' | PS Digitech';
 export const ORIGIN = 'https://digitech-hr.net';
 export const ORG_ID = `${ORIGIN}/#organization`;
 // LATER: add parentOrganization + sameAs for the main site when approved
-export const EMAIL = 'ankit.h@digitech-hr.net';
 export const LINKEDIN = 'https://www.linkedin.com/company/psdigitech-hr/';
 export const GA_ID = 'G-5LS8V0GXE8';
 export const OG_IMAGE = `${ORIGIN}/assets/og-image.jpg`;
@@ -91,7 +90,9 @@ export const keywordKey = (s) => words(s).sort().join(' ');
 export function syncPartials(html, { head, header, footer }) {
   const put = (h, re, text) => h.replace(re, () => text);
   html = put(html, /(?:<!-- lpb-header:start[^>]*-->\s*)?<nav id="nav"[\s\S]*?<\/nav>(?:\s*<!-- lpb-header:end -->)?/, header.trim());
-  html = put(html, /(?:<!-- lpb-footer:start[^>]*-->\s*)?<footer id="footer">[\s\S]*?<\/footer>(?:\s*<!-- lpb-footer:end -->)?/, footer.trim());
+  // The floating WhatsApp button follows </footer>. The markers keep both together, so the deploy service replaces them as one block.
+  html = put(html, /(?:<!-- lpb-footer:start[^>]*-->\s*)?<footer (?:id="footer"|class="psd-footer")[^>]*>[\s\S]*?<\/footer>(?:\s*<a class="psd-wa"[\s\S]*?<\/a>)?(?:\s*<!-- lpb-footer:end -->)?/,
+    `<!-- lpb-footer:start — edit partials/footer.html, not this block -->\n${footer.trim()}\n<!-- lpb-footer:end -->`);
   const block = `<!-- lpb-head:start — edit partials/head.html, not this block -->\n${head.trim()}\n<!-- lpb-head:end -->`;
   const re = /<!-- lpb-head:start[\s\S]*?<!-- lpb-head:end -->/;
   return re.test(html) ? put(html, re, block) : put(html, /<\/head>/i, `${block}\n</head>`);
