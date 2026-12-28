@@ -1,0 +1,45 @@
+/* Shared styles for guides, the guides page and the homepage guides block. Linked from partials/head.html. */
+.psd-crumbs { font-size: 0.8125rem; line-height: 1.5; color: #4a4f5a; margin: 0 0 1.25rem; }
+.psd-crumbs a, .pseo-generated-content .psd-crumbs a:not(.pseo-cta-button) { color: #172033; text-decoration: underline; text-underline-offset: 2px; }
+.pseo-generated-content .pseo-hero .psd-updated { margin: 0; font-size: 0.875rem; color: #4a4f5a; }
+.pseo-generated-content > .psd-crumbs { max-width: 1180px; }
+
+.psd-cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1rem; }
+.pseo-generated-content .psd-cta-actions .pseo-cta-button { margin-top: 0; }
+.pseo-generated-content .psd-cta-actions .psd-cta-wa, .btn.psd-btn-wa { background: #0b7a4b; color: #fff; }
+.btn.psd-btn-wa:hover { background: #086040; }
+
+.pseo-generated-content .pseo-related-pages { margin-top: 3rem; }
+.pseo-generated-content .pseo-related-pages ul { margin: 0; padding-left: 1.25rem; }
+.pseo-generated-content .psd-note { border-left: 3px solid #ef0b1a; background: #f7f7f8; padding: 0.9rem 1.1rem; }
+
+.psd-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.psd-card a { display: flex; flex-direction: column; gap: 0.6rem; height: 100%; padding: 1.5rem; background: #fff; border: 1px solid #e2e4e8; border-radius: 12px; text-decoration: none; transition: box-shadow 0.2s, border-color 0.2s; }
+.psd-card a:hover, .psd-card a:focus-visible { box-shadow: 0 4px 16px rgba(17, 17, 17, 0.1); border-color: rgba(239, 11, 26, 0.35); }
+.psd-card-title { font-family: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif; font-weight: 600; font-size: 1.0625rem; line-height: 1.35; color: #111; }
+.psd-card-text { font-size: 0.9rem; line-height: 1.6; color: #4a4f5a; }
+.psd-card-date { margin-top: auto; font-size: 0.8125rem; color: #5b616d; }
+.psd-card[hidden] { display: none; }
+.psd-all { margin: 2rem 0 3rem; }
+.psd-popular-title { margin-bottom: 1rem; }
+.psd-popular { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 2rem; }
+.psd-popular a { color: #172033; text-decoration: underline; text-underline-offset: 3px; line-height: 1.5; }
+.psd-popular a:hover { color: #c8000f; }
+
+.psd-guides { padding: 7rem 0 4rem; }
+.psd-guides h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); margin-bottom: 1rem; }
+.psd-search { margin: 1.75rem 0 0.5rem; max-width: none; }
+.psd-search label { display: block; font-size: 0.875rem; font-weight: 600; color: #111; margin-bottom: 0.4rem; }
+.psd-search input { width: 100%; max-width: 480px; font: inherit; padding: 0.75rem 1rem; border: 1.5px solid #8b919c; border-radius: 6px; background: #fff; color: #111; }
+.psd-search input:focus-visible { outline: 2px solid #ef0b1a; outline-offset: 2px; }
+#guide-count { font-size: 0.875rem; margin: 0.75rem 0 1.25rem; }
+.psd-band { margin-top: 3.5rem; padding: 2.5rem 1.5rem; border-radius: 12px; background: #172033; text-align: center; }
+.psd-band h2 { color: #fff; margin-bottom: 0.5rem; }
+.psd-band p { color: rgba(255, 255, 255, 0.82); margin: 0 auto; }
+
+/* Honeypot field of the enquiry form: off screen for people, still there for bots */
+.psd-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-message a { color: inherit; text-decoration: underline; }
+
+@media (max-width: 960px) { .psd-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .psd-cards, .psd-popular { grid-template-columns: minmax(0, 1fr); } }
