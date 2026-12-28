@@ -121,7 +121,6 @@ if (a >= 0 && b > a) {
 L.writeIfChanged(homePath, home);
 
 // ── /pseo-pages/ ──
-const styles = [...home.slice(0, home.indexOf('</head>')).matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/g)].map((x) => x[0]).join('\n').replace(/url\(assets\//g, 'url(/assets/');
 const P = L.partials();
 const GT = `Project Management & Engineering Guides${L.TITLE_SUFFIX}`;
 const GD = 'Practical guides for plant owners, project owners and lenders in India on owner\'s engineering, DPR, EPC monitoring, project controls and commissioning.';
@@ -148,16 +147,22 @@ ${L.jsonLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemLi
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 ${L.gaSnippet()}
-${styles}
 </head>
 <body>
 <nav id="nav"></nav>
-<main id="main" class="psd-guides">
-  <div class="container">
-    <nav class="psd-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Guides</span></nav>
-    <h1>Project Management and Engineering Guides</h1>
-    <p class="lead">Practical guides for plant owners, project owners and lenders in India. They cover feasibility reports, owner's engineering, EPC monitoring, project controls, audits and commissioning.</p>
+<main id="main" class="psd-page psd-own-cta">
+<header class="psd-hero psd-hero--guides">
+  <div class="psd-wrap psd-hero__grid">
+    <div>
+      <nav class="psd-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Guides</span></nav>
+      <h1>Project Management and Engineering Guides</h1>
+      <p class="psd-lead">Practical guides for plant owners, project owners and lenders in India. They cover feasibility reports, owner's engineering, EPC monitoring, project controls, audits and commissioning.</p>
+    </div>
     <p class="psd-search" hidden><label for="guide-search">Search the guides</label><input type="search" id="guide-search" placeholder="For example: DPR, owner's engineer, cement" autocomplete="off"></p>
+  </div>
+</header>
+<div class="psd-sec">
+  <div class="psd-wrap">
     <p id="guide-count" aria-live="polite">${newest.length} guides</p>
     <ul class="psd-cards" id="guide-list" role="list">
       ${newest.map(card).join('\n      ')}
@@ -168,6 +173,7 @@ ${styles}
       <div class="psd-cta-actions"><a class="btn btn--primary" href="/#enquiry-form">Discuss Your Project</a> <a class="btn psd-btn-wa" href="${L.waLink('Hello, I have a project requirement.')}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
     </section>
   </div>
+</div>
 </main>
 <footer id="footer"></footer>
 </body>
@@ -175,16 +181,21 @@ ${styles}
 `;
 L.writeIfChanged(join(L.DIR, 'index.html'), L.syncPartials(page, P));
 
-// ── /digital-pmo/ (a service page, not a guide) ──
-// The text is edited by hand in digital-pmo/index.html. This only refreshes the shared header, footer and site styles.
-// Change `modified` when the content of the page changes.
-const PMO = { file: L.at('digital-pmo/index.html'), url: `${L.ORIGIN}/digital-pmo/`, modified: '2026-12-28' };
-if (existsSync(PMO.file)) {
-  const pmo = L.read(PMO.file).replace(/<!-- site-styles:start[\s\S]*?<!-- site-styles:end -->/, () => `<!-- site-styles:start — copied from the homepage by scripts/build.mjs -->\n${styles}\n<!-- site-styles:end -->`);
-  if (!pmo.includes('site-styles:start')) L.warn('digital-pmo/index.html: the site-styles markers are missing, so its styles are not kept in step with the homepage');
-  if (!pmo.includes(L.GA_ID)) L.warn('digital-pmo/index.html: no GA4 tag');
-  L.writeIfChanged(PMO.file, L.syncPartials(pmo, P));
-} else L.warn('digital-pmo/index.html does NOT exist, but the header, footer, sitemap.xml and llms.txt link to it');
+// ── service and company pages (not guides) ──
+// Their text is edited by hand in <dir>/index.html. This only refreshes the shared header and footer.
+// Change `modified` when the content of a page changes.
+const PAGES = [
+  { dir: 'digital-pmo', name: 'Digital PMO', modified: '2026-12-28' },
+  { dir: 'about-us', name: 'About PSD', modified: '2026-12-28' },
+].map((p) => ({ ...p, file: L.at(p.dir, 'index.html'), url: `${L.ORIGIN}/${p.dir}/` }));
+for (const p of PAGES) {
+  if (!existsSync(p.file)) { L.warn(`${p.dir}/index.html does NOT exist, but the menu, footer, sitemap.xml and llms.txt link to it`); continue; }
+  const html = L.read(p.file);
+  if (!html.includes(L.GA_ID)) L.warn(`${p.dir}/index.html: no GA4 tag`);
+  p.description = L.decode((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
+  L.writeIfChanged(p.file, L.syncPartials(html, P));
+}
+const llmsPage = (dir) => { const p = PAGES.find((q) => q.dir === dir); return `- [${p.name}](${p.url}): ${p.description}`; };
 
 // ── sitemaps ──
 const xml = (rows) => `<?xml version="1.0" encoding="UTF-8"?>
@@ -193,7 +204,7 @@ ${rows.map(([loc, mod]) => `    <url>\n        <loc>${L.esc(loc)}</loc>${mod ? `
 </urlset>
 `;
 L.writeIfChanged(L.at('pseo-sitemap.xml'), xml([[GU, lastChange], ...guides.map((g) => [L.ORIGIN + L.guidePath(g.slug), L.day(g.modified)])]));
-L.writeIfChanged(L.at('sitemap.xml'), xml([[`${L.ORIGIN}/`, lastChange], [PMO.url, PMO.modified]]));
+L.writeIfChanged(L.at('sitemap.xml'), xml([[`${L.ORIGIN}/`, lastChange], ...PAGES.map((p) => [p.url, p.modified])]));
 
 // ── llms.txt ──
 const SERVICES = [['Owner\'s Engineering & Project Management Consultancy'], ['Project Transformation'], ['Feasibility, DPR & Financial Assessment'], ['Concept, Basic & Detailed Engineering'],
@@ -203,10 +214,14 @@ L.writeIfChanged(L.at('llms.txt'), `# ${L.SITE_NAME}
 
 > ${L.SITE_NAME} is the guide site of ${L.COMPANY}, a project management and engineering consultancy in India for industrial and infrastructure projects. The guides are written for plant owners, project owners, banks and lenders.
 
+## Company
+
+${llmsPage('about-us')}
+
 ## Services
 
 ${SERVICES.map(([n, id]) => `- [${n}](${L.ORIGIN}/#${id || 'services'})`).join('\n')}
-- [Digital PMO](${PMO.url}): PSD sets up and runs a Digital PMO for project owners: one control hub for schedule, cost, change and risk, with clear reporting from site to board.
+${llmsPage('digital-pmo')}
 - Project audit, technical audit, quality management and safety management
 
 ## Contact
