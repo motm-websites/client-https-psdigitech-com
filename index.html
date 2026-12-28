@@ -1,15 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Scroll animations only hide content when they can also show it again. */
+(function (d) {
+  d.classList.add('js');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  d.classList.add('js-reveal');
+  window.addEventListener('load', function () { if (!window.psdRevealReady) d.classList.remove('js-reveal'); });
+})(document.documentElement);
+</script>
 <style>img,svg,video{max-width:100%;height:auto;display:block}</style>
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PS Digitech | Project Management & Engineering Consultancy</title>
-  <meta name="description" content="Project management consultancy in India covering Owner's Engineering, construction monitoring & digital controls for industrial projects. Discuss your project.">
+  <meta name="description" content="Project management consultancy in India for Owner's Engineering, construction monitoring and digital controls on industrial projects. Discuss yours.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PS Digitech Guides">
   <meta property="og:title" content="Project Management Consultancy in India | PS Digitech">
-  <meta property="og:description" content="Project management consultancy in India covering Owner's Engineering, construction monitoring & digital controls for industrial projects. Discuss your project.">
-  <meta property="og:image" content="<!-- DEPLOY STEP: replace with absolute URL to assets/hero-industrial-project.jpg -->">
-  <meta property="og:url" content="<!-- DEPLOY STEP: replace with absolute live URL -->">
+  <meta property="og:description" content="Project management consultancy in India for Owner's Engineering, construction monitoring and digital controls on industrial projects. Discuss yours.">
+  <meta property="og:url" content="https://digitech-hr.net/">
+  <meta property="og:image" content="https://digitech-hr.net/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://digitech-hr.net/#organization","name":"PS Digitech","alternateName":"PS Digitech Guides","url":"https://digitech-hr.net/","logo":"https://digitech-hr.net/assets/psd-logo-transparent.png","email":"ankit.h@digitech-hr.net","sameAs":["https://www.linkedin.com/company/psdigitech-hr/"]},{"@type":"WebSite","@id":"https://digitech-hr.net/#website","name":"PS Digitech Guides","url":"https://digitech-hr.net/","publisher":{"@id":"https://digitech-hr.net/#organization"}}]}</script>
   <meta name="theme-color" content="#172033">
 
   <meta name="keywords" content="project management consultancy in India,owner's engineering services
@@ -35,7 +50,8 @@
 
   <link rel="canonical" href="https://digitech-hr.net/" />
 
-  <link rel="icon" href="assets\favicon-psd.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-psd.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 
   <!-- Google tag (gtag.js) -->
@@ -550,9 +566,9 @@
       font-weight: 700;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--brand-accent);
-      background: rgba(239,11,26,0.12);
-      border: 1px solid rgba(239,11,26,0.3);
+      color: #ffffff;
+      background: #b80814;
+      border: 1px solid #b80814;
       border-radius: 4px;
       padding: 0.3rem 0.75rem;
       margin-bottom: 1.5rem;
@@ -806,8 +822,9 @@
     }
     .audience-tab:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
     .audience-tab.active { background: var(--brand-accent); color: #fff; border-color: var(--brand-accent); }
-    .audience-panel { display: none; }
-    .audience-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; animation: fade-in 0.3s var(--ease-out); }
+    .js .audience-panel { display: none; }
+    html:not(.js) .audience-panel + .audience-panel { margin-top: 2rem; }
+    .js .audience-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; animation: fade-in 0.3s var(--ease-out); }
     .audience-panel-body p + p { margin-top: 1rem; }
     .audience-panel-visual {
       background: var(--canvas);
@@ -923,24 +940,24 @@
     .closing-cta-inner .actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
     /* ── ENTRANCE ANIMATIONS ── */
-    .reveal {
+    .js-reveal .reveal {
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
     }
-    .reveal.in { opacity: 1; transform: translateY(0); }
+    .js-reveal .reveal.in { opacity: 1; transform: translateY(0); }
     .reveal-delay-1 { transition-delay: 0.1s; }
     .reveal-delay-2 { transition-delay: 0.2s; }
     .reveal-delay-3 { transition-delay: 0.3s; }
     .reveal-delay-4 { transition-delay: 0.4s; }
     .reveal-delay-5 { transition-delay: 0.5s; }
 
-    .service-card.reveal, .diff-card.reveal, .feature-chip.reveal, .lenders-item.reveal {
+    .js-reveal .service-card.reveal, .js-reveal .diff-card.reveal, .js-reveal .feature-chip.reveal, .js-reveal .lenders-item.reveal {
       opacity: 0;
       transform: translateY(18px);
       transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
     }
-    .service-card.in, .diff-card.in, .feature-chip.in, .lenders-item.in {
+    .js-reveal .service-card.in, .js-reveal .diff-card.in, .js-reveal .feature-chip.in, .js-reveal .lenders-item.in {
       opacity: 1;
       transform: translateY(0);
     }
@@ -967,48 +984,52 @@
 
   </style>
 <style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+<!-- lpb-head:start — edit partials/head.html, not this block -->
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<!-- lpb-head:end -->
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to main content</a>
 
 <nav id="nav" aria-label="Main navigation">
   <div class="nav-inner">
-    <a href="#hero" class="nav-logo" aria-label="PS Digitech — back to top">
-      <img src="assets/psd-logo-transparent.webp" alt="PS Digitech logo" width="180" height="40">
+    <a href="/#hero" class="nav-logo" aria-label="PS Digitech — back to top">
+      <img src="/assets/psd-logo-transparent.webp" alt="PS Digitech logo" width="180" height="40">
     </a>
 
     <div class="nav-menu" id="nav-menu">
       <ul class="nav-list" role="list">
-        <li class="nav-item"><a class="nav-link is-active" href="#hero" aria-current="location">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#differentiators">About PSD</a></li>
+        <li class="nav-item"><a class="nav-link is-active" href="/#hero" aria-current="location">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#differentiators">About PSD</a></li>
         <li class="nav-item has-dropdown">
           <div class="nav-split">
-            <a class="nav-link" href="#services" data-also="lenders-engineering">Services</a>
+            <a class="nav-link" href="/#services" data-also="lenders-engineering">Services</a>
             <button type="button" class="nav-dd-toggle" aria-expanded="false" aria-controls="nav-services-menu" aria-label="Show service list">
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
           <div class="nav-dropdown" id="nav-services-menu">
             <ul class="nav-dropdown-panel" role="list" aria-label="Services">
-              <li><a href="#services" data-service="1"><span class="nav-dd-num" aria-hidden="true">01</span>Owner’s Engineering &amp; Project Management Consultancy</a></li>
-              <li><a href="#services" data-service="2"><span class="nav-dd-num" aria-hidden="true">02</span>Project Transformation</a></li>
-              <li><a href="#services" data-service="3"><span class="nav-dd-num" aria-hidden="true">03</span>Feasibility, DPR &amp; Financial Assessment</a></li>
-              <li><a href="#services" data-service="4"><span class="nav-dd-num" aria-hidden="true">04</span>Concept, Basic &amp; Detailed Engineering</a></li>
-              <li><a href="#services" data-service="5"><span class="nav-dd-num" aria-hidden="true">05</span>Engineering, Procurement &amp; Vendor Coordination</a></li>
-              <li><a href="#services" data-service="6"><span class="nav-dd-num" aria-hidden="true">06</span>Construction Management &amp; Project Monitoring</a></li>
-              <li><a href="#lenders-engineering"><span class="nav-dd-num" aria-hidden="true">07</span>Lender’s Independent Engineering</a></li>
-              <li><a href="#services" data-service="8"><span class="nav-dd-num" aria-hidden="true">08</span>Testing, Commissioning &amp; Operational Readiness</a></li>
-              <li class="nav-dd-all"><a href="#services">View all services <span aria-hidden="true">→</span></a></li>
+              <li><a href="/#services" data-service="1"><span class="nav-dd-num" aria-hidden="true">01</span>Owner’s Engineering &amp; Project Management Consultancy</a></li>
+              <li><a href="/#services" data-service="2"><span class="nav-dd-num" aria-hidden="true">02</span>Project Transformation</a></li>
+              <li><a href="/#services" data-service="3"><span class="nav-dd-num" aria-hidden="true">03</span>Feasibility, DPR &amp; Financial Assessment</a></li>
+              <li><a href="/#services" data-service="4"><span class="nav-dd-num" aria-hidden="true">04</span>Concept, Basic &amp; Detailed Engineering</a></li>
+              <li><a href="/#services" data-service="5"><span class="nav-dd-num" aria-hidden="true">05</span>Engineering, Procurement &amp; Vendor Coordination</a></li>
+              <li><a href="/#services" data-service="6"><span class="nav-dd-num" aria-hidden="true">06</span>Construction Management &amp; Project Monitoring</a></li>
+              <li><a href="/#lenders-engineering"><span class="nav-dd-num" aria-hidden="true">07</span>Lender’s Independent Engineering</a></li>
+              <li><a href="/#services" data-service="8"><span class="nav-dd-num" aria-hidden="true">08</span>Testing, Commissioning &amp; Operational Readiness</a></li>
+              <li class="nav-dd-all"><a href="/#services">View all services <span aria-hidden="true">→</span></a></li>
             </ul>
           </div>
         </li>
-        <li class="nav-item"><a class="nav-link" href="#target-audiences">Sectors</a></li>
-        <li class="nav-item"><a class="nav-link" href="#digital-project-controls">Digital PMO</a></li>
-        <li class="nav-item"><a class="nav-link" href="#integrated-approach">Our Approach</a></li>
-        <li class="nav-item"><a class="nav-link" href="#problem-statement">Insights</a></li>
-        <li class="nav-item"><a class="nav-link" href="#enquiry-form">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#target-audiences">Sectors</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#digital-project-controls">Digital PMO</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#integrated-approach">Our Approach</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pseo-pages/">Guides</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#enquiry-form">Contact</a></li>
       </ul>
-      <a href="#enquiry-form" class="nav-cta">Discuss Your Project</a>
+      <a href="/#enquiry-form" class="nav-cta">Discuss Your Project</a>
     </div>
 
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
@@ -1072,7 +1093,7 @@
 
         // Links: close menus; service items scroll to their card in #services.
         // Other links use normal anchor scrolling (offset by html scroll-padding-top).
-        nav.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        nav.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach(function (link) {
           link.addEventListener('click', function (e) {
             var n = parseInt(link.getAttribute('data-service'), 10);
             var card = n ? document.querySelectorAll('#services .service-card')[n - 1] : null;
@@ -1091,7 +1112,9 @@
         var topLinks = nav.querySelectorAll('.nav-list .nav-link');
         var linkFor = {};
         topLinks.forEach(function (a) {
-          var ids = [a.getAttribute('href').slice(1)].concat((a.getAttribute('data-also') || '').split(' '));
+          var hrefVal = a.getAttribute('href') || '';
+          var hashIdx = hrefVal.indexOf('#');
+          var ids = [hashIdx === -1 ? '' : hrefVal.slice(hashIdx + 1)].concat((a.getAttribute('data-also') || '').split(' '));
           ids.forEach(function (id) { if (id) linkFor[id] = a; });
         });
         function setActive(active) {
@@ -1193,7 +1216,7 @@
             </blockquote>
           </div>
           <div class="problem-img reveal reveal-delay-2">
-            <img src="assets/data-challenges.webp" srcset="assets/data-challenges-800.webp 800w, assets/data-challenges.webp 1080w" sizes="(max-width: 768px) 100vw, 50vw" width="1080" height="810" alt="Construction drawings spread across a table inside a building under construction" loading="lazy">
+            <img src="assets/data-challenges.webp" srcset="assets/data-challenges-800.webp 800w, assets/data-challenges.webp 1000w" sizes="(max-width: 768px) 100vw, 50vw" width="1000" height="750" alt="Construction drawings spread across a table inside a building under construction" loading="lazy">
           </div>
         </div>
       </div>
@@ -1204,7 +1227,7 @@
       <div class="container">
         <div class="split-band">
           <div class="split-image-col reveal">
-            <img src="assets/framework-approach.webp" srcset="assets/framework-approach-800.webp 800w, assets/framework-approach.webp 1448w" sizes="(max-width: 768px) 100vw, 50vw" width="1448" height="1086" alt="Engineers in hard hats and high-visibility jackets reviewing project drawings together on site" loading="lazy">
+            <img src="assets/framework-approach.webp" srcset="assets/framework-approach-800.webp 800w, assets/framework-approach.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" width="1200" height="900" alt="Engineers in hard hats and high-visibility jackets reviewing project drawings together on site" loading="lazy">
           </div>
           <div class="split-content-col">
             <span class="kicker reveal">About PSD™</span>
@@ -1288,7 +1311,7 @@
           <p class="lead reveal reveal-delay-2">Are your project teams working with different progress reports, disconnected schedules or outdated cost information? When data is fragmented, management can struggle to identify the real cause of delays, understand emerging risks and decide where intervention is needed.</p>
         </div>
         <div class="digital-hero-img reveal">
-          <img src="assets/digital-project-control-tower.webp" alt="Industrial control room with central monitoring consoles and wall-mounted control panels" loading="lazy">
+          <img src="assets/digital-project-control-tower.webp" width="1024" height="683" alt="Industrial control room with central monitoring consoles and wall-mounted control panels" loading="lazy">
         </div>
         <p class="lead reveal" style="color:rgba(255,255,255,0.7);margin-bottom:2.5rem;max-width:70ch;">A Digital Project Management Office (Digital PMO) brings project information, reporting routines, responsibilities and performance controls into a connected management framework. PSD™'s Digital Project Control Tower concept strengthens project visibility through structured dashboards, exception reporting, critical-path monitoring, procurement tracking, risk registers and project controls.</p>
         <div class="features-grid">
@@ -1497,7 +1520,7 @@
             </div>
           </div>
           <div class="split-image-col reveal reveal-delay-1" style="border-radius:12px;overflow:hidden;min-height:420px;">
-            <img src="assets/lenders%20independent%20image.webp" srcset="assets/lenders-independent-image-800.webp 800w, assets/lenders%20independent%20image.webp 1448w" sizes="(max-width: 768px) 100vw, 50vw" width="1448" height="1086" alt="Construction crew placing concrete over steel reinforcement on a project site" loading="lazy">
+            <img src="assets/lenders%20independent%20image.webp" srcset="assets/lenders-independent-image-800.webp 800w, assets/lenders%20independent%20image.webp 1100w" sizes="(max-width: 768px) 100vw, 50vw" width="1100" height="825" alt="Construction crew placing concrete over steel reinforcement on a project site" loading="lazy">
           </div>
         </div>
         <div class="lenders-grid">
@@ -1531,6 +1554,35 @@
     </section>
 
     <!-- ── ENQUIRY FORM ── -->
+    <!-- latest-guides:start -->
+    <section class="section section--alt" id="latest-guides" aria-labelledby="latest-guides-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Guides</span>
+          <h2 id="latest-guides-heading">Latest Guides</h2>
+        </div>
+        <ul class="psd-cards" role="list">
+          <li class="psd-card"><a href="/pseo-pages/how-to-plan-an-annual-cement-plant-shutdown-project.html"><span class="psd-card-title">How to Plan an Annual Cement Plant Shutdown</span><span class="psd-card-text">How to Plan an Annual Cement Plant Shutdown Project: prioritize scope, schedule work, coordinate safety and contractors, and prepare for restart.</span><span class="psd-card-date">Updated 28 December 2026</span></a></li>
+          <li class="psd-card"><a href="/pseo-pages/mep-coordination-challenges-in-large-industrial-building-projects.html"><span class="psd-card-title">MEP Coordination in Industrial Buildings</span><span class="psd-card-text">MEP Coordination Challenges in Large Industrial Building Projects: explore common causes, project impacts, mitigation workflows and a practical checklist.</span><span class="psd-card-date">Updated 28 December 2026</span></a></li>
+          <li class="psd-card"><a href="/pseo-pages/project-audit-checklist-for-civil.html"><span class="psd-card-title">Civil Work Audit Checklist for Plants</span><span class="psd-card-text">Project Audit Checklist for Civil: review site work, documents, quality, safety, schedule, cost and closeout with a phase-by-phase checklist.</span><span class="psd-card-date">Updated 28 December 2026</span></a></li>
+          <li class="psd-card"><a href="/pseo-pages/independent-engineer-vs-project-management-consultant-in-financed-projects.html"><span class="psd-card-title">Independent Engineer vs PMC in Finance</span><span class="psd-card-text">Independent engineer vs project management consultant in financed projects: who appoints them, whom they report to and what each does at every stage.</span><span class="psd-card-date">Updated 28 December 2026</span></a></li>
+          <li class="psd-card"><a href="/pseo-pages/technical-and-quality-monitoring-of-industrial-utility-systems.html"><span class="psd-card-title">Monitoring Industrial Utility Systems</span><span class="psd-card-text">Monitor steam, compressed air, water and power systems in industrial plants: what to measure, useful KPIs, common issues and how to report findings.</span><span class="psd-card-date">Updated 28 December 2026</span></a></li>
+          <li class="psd-card"><a href="/pseo-pages/how-to-select-a-project-management-consultancy-for-a-cement-plant-project.html"><span class="psd-card-title">Cement Plant Project Management Consultancy</span><span class="psd-card-text">Choose a project management consultancy for a cement plant: scope, experience, project controls, team, proposal scoring, contract terms and red flags.</span><span class="psd-card-date">Updated 28 December 2026</span></a></li>
+        </ul>
+        <p class="psd-all"><a class="btn btn--primary" href="/pseo-pages/">See all guides</a></p>
+        <h3 class="psd-popular-title">Popular Guides</h3>
+        <ul class="psd-popular" role="list">
+          <li><a href="/pseo-pages/what-is-a-techno-economic-feasibility-report.html">What Is a Techno-Economic Feasibility Report?</a></li>
+          <li><a href="/pseo-pages/what-is-a-detailed-project-report.html">What Is a Detailed Project Report and Why Does It Matter?</a></li>
+          <li><a href="/pseo-pages/how-much-does-project-management-consultancy-cost.html">How Much Does Project Management Consultancy Cost?</a></li>
+          <li><a href="/pseo-pages/owner-s-engineering-consultant-india.html">Owner's Engineer Services in India</a></li>
+          <li><a href="/pseo-pages/lender-s-independent-engineer-services.html">Lender's Independent Engineer Services India</a></li>
+          <li><a href="/pseo-pages/how-to-select-a-project-management-consultancy-for-a-cement-plant-project.html">Cement Plant Project Management Consultancy</a></li>
+        </ul>
+      </div>
+    </section>
+    <!-- latest-guides:end -->
+
     <section class="section" id="enquiry-form" aria-labelledby="form-heading">
       <div class="container">
         <div class="form-wrap">
@@ -1572,6 +1624,7 @@
                 <label class="form-label" for="f-message">Project Details &amp; Consultancy Requirement <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
                 <textarea class="form-control" id="f-message" name="message" rows="6" placeholder="Project type, current stage, location, and the area of consultancy support you are exploring..." required></textarea>
               </div>
+              <div class="psd-hp" aria-hidden="true"><label for="f-website">Leave this field empty</label><input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
               <button type="submit" class="btn btn--primary form-submit">Submit Enquiry</button>
               <div class="form-message" id="form-feedback" role="alert" aria-live="polite"></div>
             </form>
@@ -1583,7 +1636,7 @@
     <!-- ── CLOSING CTA ── -->
     <section class="closing-cta-section section" id="closing-cta" aria-labelledby="cta-heading">
       <div class="closing-cta-bg" aria-hidden="true">
-        <img src="assets/accountable-project-delivery.webp" alt="Power plant with cooling towers and a tall chimney lit up at night, reflected in the water" loading="lazy">
+        <img src="assets/accountable-project-delivery.webp" width="1024" height="683" alt="Power plant with cooling towers and a tall chimney lit up at night, reflected in the water" loading="lazy">
       </div>
       <div class="closing-cta-scrim" aria-hidden="true"></div>
       <div class="container">
@@ -1617,6 +1670,7 @@
           });
         }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
         reveals.forEach(el => io.observe(el));
+        window.psdRevealReady = true;
       } else {
         reveals.forEach(el => el.classList.add('in'));
       }
@@ -1695,30 +1749,34 @@
             feedback.textContent = 'Please fill in your name, email and project details before submitting.';
             return;
           }
+          const showSuccess = () => {
+            feedback.className = 'form-message success';
+            feedback.textContent = 'Thank you. Your enquiry has been received. A PSD\u2122 representative will be in touch to arrange an initial discussion.';
+            form.reset();
+          };
+          // Honeypot: people never see this field, so a filled one is a bot. Nothing is sent and no event fires.
+          if ((form.querySelector('#f-website') || {}).value) { showSuccess(); return; }
           const submitBtn = form.querySelector('button[type="submit"]');
           if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
           feedback.className = 'form-message';
           feedback.textContent = '';
+          const abort = new AbortController();
+          const timer = setTimeout(() => abort.abort(), 15000);
           try {
             const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ projectId: PROJECT_ID, name, email, phone, company, message })
+              body: JSON.stringify({ projectId: PROJECT_ID, name, email, phone, company, message }),
+              signal: abort.signal
             });
-            if (res.ok) {
-              feedback.className = 'form-message success';
-              feedback.textContent = 'Thank you. Your enquiry has been received. A PSD\u2122 representative will be in touch to arrange an initial discussion.';
-              form.reset();
-            } else {
-              let errMsg = 'Your enquiry could not be submitted. Please email us directly at ankit.h@digitech-hr.net.';
-              try { const d = await res.json(); if (d && d.error) errMsg = d.error; } catch(_) {}
-              feedback.className = 'form-message error';
-              feedback.textContent = errMsg;
-            }
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            showSuccess();
+            try { gtag('event', 'generate_lead', { form_id: 'enquiry_form', page_path: location.pathname }); } catch(_) {}
           } catch(err) {
             feedback.className = 'form-message error';
-            feedback.textContent = 'A network error occurred. Please email us directly at ankit.h@digitech-hr.net.';
+            feedback.innerHTML = 'We could not send your enquiry right now. Please <a href="https://wa.me/918583945291?text=Hello%2C%20I%20have%20a%20project%20requirement." target="_blank" rel="noopener">message us on WhatsApp</a>.';
           } finally {
+            clearTimeout(timer);
             if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit Enquiry'; }
           }
         });
@@ -1846,6 +1904,7 @@
       color: var(--brand-accent, #ef0b1a);
     }
     #footer-contact a:hover { color: var(--brand-accent, #ef0b1a); }
+    #footer-contact #footer-whatsapp { margin-top: 0.75rem; }
     #footer-linkedin {
       margin-top: 0.75rem;
       width: 40px;
@@ -1973,6 +2032,32 @@
       }
       #footer-enquire { width: 100%; }
     }
+
+    /* Floating WhatsApp button (hidden by site.js while the form, a CTA or the footer bar is on screen) */
+    #wa-float {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #0b7a4b;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(17, 17, 17, 0.28);
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    #wa-float svg { width: 28px; height: 28px; }
+    #wa-float:hover { background: #086040; }
+    #wa-float.is-hidden { opacity: 0; visibility: hidden; }
+    @media (max-width: 600px) {
+      #wa-float { width: 46px; height: 46px; right: 0.75rem; bottom: 0.75rem; }
+      #footer-bottom { padding-bottom: 4.5rem; }
+    }
+    @media print { #wa-float { display: none; } }
   </style>
 
   <div id="footer-inner">
@@ -1981,7 +2066,7 @@
       <div id="footer-brand">
         <a id="footer-logo-wrap" href="/" aria-label="PS DigiTech — Home">
           <img
-            src="assets/psd-logo-transparent.webp"
+            src="/assets/psd-logo-transparent.webp"
             alt="PS DigiTech"
             width="160"
             height="36"
@@ -2000,6 +2085,10 @@
             </svg>
             ankit.h@digitech-hr.net
           </a>
+          <a id="footer-whatsapp" href="https://wa.me/918583945291?text=Hello%2C%20I%20have%20a%20project%20requirement." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 00-8.5 14.98L2 22l5.17-1.5A9.96 9.96 0 1012.04 2zm0 18.13a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.2 8.2 0 116.83 3.73zm4.5-6.14c-.25-.12-1.46-.72-1.68-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.53.06a6.7 6.7 0 01-3.35-2.93c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48a.92.92 0 00-.66.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.16 1.75 2.67 4.24 3.74 1.58.68 2.2.74 2.98.62.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+            Ask on WhatsApp
+          </a>
           <a id="footer-linkedin" href="https://www.linkedin.com/company/psdigitech-hr/" target="_blank" rel="noopener noreferrer" aria-label="Visit PS Digitech on LinkedIn">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           </a>
@@ -2010,14 +2099,15 @@
         <div id="footer-nav">
           <p id="footer-nav-label">Navigation</p>
           <ul role="list">
-            <li><a href="#problem-statement">The Challenge</a></li>
-            <li><a href="#integrated-approach">Our Approach</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#digital-project-controls">Digital Controls</a></li>
-            <li><a href="#differentiators">Why PSD</a></li>
-            <li><a href="#target-audiences">Who We Serve</a></li>
-            <li><a href="#lenders-engineering">Lender's Engineering</a></li>
-            <li><a href="#enquiry-form">Enquire</a></li>
+            <li><a href="/#problem-statement">The Challenge</a></li>
+            <li><a href="/#integrated-approach">Our Approach</a></li>
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/#digital-project-controls">Digital Controls</a></li>
+            <li><a href="/#differentiators">Why PSD</a></li>
+            <li><a href="/#target-audiences">Who We Serve</a></li>
+            <li><a href="/#lenders-engineering">Lender's Engineering</a></li>
+            <li><a href="/#enquiry-form">Enquire</a></li>
+            <li><a href="/pseo-pages/">Guides</a></li>
           </ul>
         </div>
       </div>
@@ -2026,9 +2116,9 @@
 
     <div id="footer-bottom">
       <p id="footer-copy">
-        &copy; <script>document.write(new Date().getFullYear())</script> <span>PS DigiTech.</span> All rights reserved.
+        &copy; <script>document.write(new Date().getFullYear())</script> <span>PS DigiTech.</span> All rights reserved.<br>PS Digitech Guides – by PS Digitech
       </p>
-      <a id="footer-enquire" href="#enquiry-form">Start a Conversation</a>
+      <a id="footer-enquire" href="/#enquiry-form">Start a Conversation</a>
     </div>
   </div>
 
@@ -2054,6 +2144,9 @@
       } catch (e) {}
     })();
   </script>
+  <a id="wa-float" href="https://wa.me/918583945291?text=Hello%2C%20I%20have%20a%20project%20requirement." target="_blank" rel="noopener" aria-label="Ask on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 00-8.5 14.98L2 22l5.17-1.5A9.96 9.96 0 1012.04 2zm0 18.13a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.2 8.2 0 116.83 3.73zm4.5-6.14c-.25-.12-1.46-.72-1.68-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.53.06a6.7 6.7 0 01-3.35-2.93c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48a.92.92 0 00-.66.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.16 1.75 2.67 4.24 3.74 1.58.68 2.2.74 2.98.62.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+  </a>
 </footer>
 
 <!-- Cement Expo 2026 promo popup: shown on every page load -->
