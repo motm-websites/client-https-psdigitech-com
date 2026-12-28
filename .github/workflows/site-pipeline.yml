@@ -1,0 +1,52 @@
+name: Site Pipeline
+
+# The only workflow of this site: guard -> normalize -> build -> one commit.
+# The same scripts can be run locally: node scripts/guard.mjs && node scripts/normalize.mjs && node scripts/build.mjs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pseo-pages/**'
+      - 'partials/**'
+      - 'assets/**'
+      - 'index.html'
+      - 'scripts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One run at a time. The bot check below stops endless loops.
+concurrency:
+  group: site-pipeline
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Guard, normalize, build
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          node scripts/guard.mjs
+          node scripts/normalize.mjs
+          node scripts/build.mjs
+      - name: Commit if something changed
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update site [site-pipeline]"
+          git pull --rebase origin main
+          git push
