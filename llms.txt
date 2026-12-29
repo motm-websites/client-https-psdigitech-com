@@ -28,6 +28,7 @@
 ## Guides
 
 - [All guides](https://digitech-hr.net/pseo-pages/)
+- [Project Scheduling for Clinkerisation Unit Construction: Key Activities and Dependencies](https://digitech-hr.net/pseo-pages/project-scheduling-for-clinkerisation-unit-construction-key-activities-and-dependencies.html): Project Scheduling for Clinkerisation Unit Construction: Key Activities and Dependencies, including parallel work and commissioning handovers.
 - [Critical Path Method for Managing Industrial Construction Projects](https://digitech-hr.net/pseo-pages/critical-path-method-for-managing-industrial-construction-projects.html): Critical Path Method for Managing Industrial Construction Projects: build and update a schedule, calculate float and assess delays with an example.
 - [How to Plan an Annual Cement Plant Shutdown Project](https://digitech-hr.net/pseo-pages/how-to-plan-an-annual-cement-plant-shutdown-project.html): Plan the yearly cement plant shutdown step by step: set the scope, build work packages, line up contractors and spares, work safely and restart well.
 - [MEP Coordination Challenges in Large Industrial Building Projects](https://digitech-hr.net/pseo-pages/mep-coordination-challenges-in-large-industrial-building-projects.html): Why MEP services clash in large industrial buildings, how clashes affect cost and schedule, and a workflow with a checklist to settle them early.
