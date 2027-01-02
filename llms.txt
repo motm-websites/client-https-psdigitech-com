@@ -28,6 +28,7 @@
 ## Guides
 
 - [All guides](https://digitech-hr.net/pseo-pages/)
+- [What Documents Should You Prepare Before Hiring an Engineering Consultant?](https://digitech-hr.net/pseo-pages/what-documents-should-you-prepare-before-hiring-an-engineering-consultant.html): What Documents Should You Prepare Before Hiring an Engineering Consultant? See a practical checklist by project stage and document availability.
 - [MS Project vs Primavera P6 for Large Engineering Projects](https://digitech-hr.net/pseo-pages/ms-project-vs-primavera-p6-for-large-engineering-projects.html): MS Project vs Primavera P6 for Large Engineering Projects: compare scheduling, collaboration, integration and total cost.
 - [How to Prepare a Baseline Project Schedule for Industrial Construction](https://digitech-hr.net/pseo-pages/how-to-prepare-a-baseline-project-schedule-for-industrial-construction.html): How to Prepare a Baseline Project Schedule for Industrial Construction: follow practical steps, review an example and control changes.
 - [How to Use Project Dashboards for Cost schedule and progress monitoring](https://digitech-hr.net/pseo-pages/how-to-use-project-dashboards-for-cost-schedule-and-progress-monitoring.html): How to Use Project Dashboards for Cost schedule and progress monitoring: set a baseline, track key metrics and act on variances.
