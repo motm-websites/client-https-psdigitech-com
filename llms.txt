@@ -28,6 +28,7 @@
 ## Guides
 
 - [All guides](https://digitech-hr.net/pseo-pages/)
+- [How to Prepare a Project Risk Register for Industrial Construction](https://digitech-hr.net/pseo-pages/how-to-prepare-a-project-risk-register-for-industrial-construction.html): How to Prepare a Project Risk Register for Industrial Construction: Use a copyable template and worked examples to score and manage risks.
 - [Earned Value Management for Monitoring Industrial Project Performance](https://digitech-hr.net/pseo-pages/earned-value-management-for-monitoring-industrial-project-performance.html): Earned Value Management for Monitoring Industrial Project Performance: metrics, forecasting, reporting and a worked example.
 - [What Documents Should You Prepare Before Hiring an Engineering Consultant?](https://digitech-hr.net/pseo-pages/what-documents-should-you-prepare-before-hiring-an-engineering-consultant.html): What Documents Should You Prepare Before Hiring an Engineering Consultant? See a practical checklist by project stage and document availability.
 - [MS Project vs Primavera P6 for Large Engineering Projects](https://digitech-hr.net/pseo-pages/ms-project-vs-primavera-p6-for-large-engineering-projects.html): MS Project vs Primavera P6 for Large Engineering Projects: compare scheduling, collaboration, integration and total cost.
