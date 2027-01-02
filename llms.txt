@@ -28,6 +28,7 @@
 ## Guides
 
 - [All guides](https://digitech-hr.net/pseo-pages/)
+- [How to Use Project Dashboards for Cost schedule and progress monitoring](https://digitech-hr.net/pseo-pages/how-to-use-project-dashboards-for-cost-schedule-and-progress-monitoring.html): How to Use Project Dashboards for Cost schedule and progress monitoring: set a baseline, track key metrics and act on variances.
 - [Quality Assurance vs Quality Control in Mechanical Erection Projects](https://digitech-hr.net/pseo-pages/quality-assurance-vs-quality-control-in-mechanical-erection-projects.html): Quality Assurance vs Quality Control in Mechanical Erection Projects: compare roles, inspection plans, records and site examples.
 - [How to Manage Non-Conformance Reports (NCR) at Construction Sites](https://digitech-hr.net/pseo-pages/how-to-manage-non-conformance-reports-ncr-at-construction-sites.html): How to Manage Non-Conformance Reports (NCR) at Construction Sites: follow practical steps, a sample form and a worked example.
 - [Inspection and Test Plan (ITP) Preparation for Industrial Fabrication Work](https://digitech-hr.net/pseo-pages/inspection-and-test-plan-itp-preparation-for-industrial-fabrication-work.html): Inspection and Test Plan (ITP) Preparation for Industrial Fabrication Work: follow the steps, assign inspection points and identify records.
